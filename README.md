@@ -148,9 +148,8 @@ ni una medición repetida de varianza.
 La extrapolación por cantidad de archivos sugiere 10.3–17.9 h para Silver completo
 y ~111 GiB a 2 hilos, solo orden de magnitud del prefijo observado, no presupuesto ni
 obligación de full. Ver [tabla, método y auditoría](docs/benchmarks/README.md).
-Código público inicial publicado en
-[amme140905-afk/osu-coach](https://github.com/amme140905-afk/osu-coach), con CI inicial
-PASS; el cierre de artefactos finales continúa.
+Código y evidencia final publicados en
+[amme140905-afk/osu-coach](https://github.com/amme140905-afk/osu-coach), con CI PASS.
 
 Recuperación local de entrega:100 replays,100,000 ejemplos Gold, train/validation/test
 72/13/15 replays,36,363,956 bytes Silver de 100 unidades exactas. El error euclídeo test

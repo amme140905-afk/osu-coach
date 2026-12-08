@@ -51,8 +51,7 @@ Ver [contratos](data_contracts.md), [arquitectura](architecture.md),
 [informe técnico](technical_report.md) y [plan](implementation-plan.md).
 
 Repositorio público creado: [amme140905-afk/osu-coach](https://github.com/amme140905-afk/osu-coach).
-Código inicial publicado (94 archivos) y CI inicial PASS; las actualizaciones finales
-continúan. La recuperación local tiene [auditoría final 141 PASS](validation/delivery100_audit.json);
+Código y evidencia final publicados con CI PASS. La recuperación local tiene [auditoría final 141 PASS](validation/delivery100_audit.json);
 Notebook 01 Spark verificado; video de exposición a cargo del autor del proyecto.
 
 Benchmark: [método y resultados](benchmarks/README.md).9 casosPASS no convierten

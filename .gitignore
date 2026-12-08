@@ -1,0 +1,41 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+# Local secrets and datasets
+.env
+.env.*
+!.env.example
+*.osr
+*.osu
+*.osz
+*.zip
+*.7z
+*.parquet
+*.arrow
+*.pkl
+*.joblib
+/data/*
+!/data/README.md
+/artifacts/*
+!/artifacts/README.md
+/spark-warehouse/
+/metastore_db/
+/derby.log
+/work/
+
+/configs/local.toml
+/outputs/
+/*.log
+/matplotlib-cache/
+
+# Local agent coordination: never included in publication/delivery
+/.codex/
+/AGENTS.md
+/submission/video-assets/
+/submission/*.mp4

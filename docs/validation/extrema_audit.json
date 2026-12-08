@@ -1,0 +1,183 @@
+{
+  "schema_version": "extrema_audit_v1",
+  "osr": [
+    {
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "source_bytes": 268,
+      "mode": 0,
+      "game_version": 20220424,
+      "mods_raw": 0,
+      "compressed_bytes": 108,
+      "decoded_text_bytes": 1211,
+      "counts": {
+        "payload_records": 54,
+        "cursor_frames": 53,
+        "initial_marker_rows": 2,
+        "initial_marker_dt_sum_ms": -1,
+        "zero_dt": 2,
+        "xy_outside_playfield": 53,
+        "negative_dt": 1,
+        "rng_records": 1
+      },
+      "keys_raw_counts": {
+        "0": 53
+      },
+      "negative_dt_counts": {
+        "-1": 1
+      },
+      "raw_time_sum_ms": 3223,
+      "first_frames_dt_x_y_keys_raw_time": [
+        [
+          0,
+          256.0,
+          -500.0,
+          0,
+          0
+        ],
+        [
+          -1,
+          256.0,
+          -500.0,
+          0,
+          -1
+        ],
+        [
+          16,
+          14465.78,
+          14413.33,
+          0,
+          15
+        ],
+        [
+          0,
+          14465.78,
+          14413.33,
+          0,
+          15
+        ],
+        [
+          2,
+          14465.78,
+          14413.33,
+          0,
+          17
+        ]
+      ],
+      "rng_seed": 0,
+      "xy_minmax": [
+        256.0,
+        14465.78,
+        -500.0,
+        14413.33
+      ],
+      "trailer_bytes": 8,
+      "status": "audited",
+      "osrparse_status": "ok",
+      "osrparse_frames": 51,
+      "selection": "smallest"
+    },
+    {
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "source_bytes": 2030997,
+      "mode": 0,
+      "game_version": 20220306,
+      "mods_raw": 0,
+      "compressed_bytes": 2030868,
+      "decoded_text_bytes": 12278519,
+      "counts": {
+        "payload_records": 613903,
+        "cursor_frames": 613902,
+        "initial_marker_rows": 2,
+        "initial_marker_dt_sum_ms": -1,
+        "zero_dt": 223524,
+        "xy_outside_playfield": 5726,
+        "negative_dt": 9,
+        "keyboard_without_mouse_bit": 178721,
+        "rng_records": 1
+      },
+      "keys_raw_counts": {
+        "0": 433837,
+        "16": 1344,
+        "4": 163599,
+        "8": 14324,
+        "20": 797,
+        "24": 1
+      },
+      "negative_dt_counts": {
+        "-1": 8,
+        "-1351": 1
+      },
+      "raw_time_sum_ms": 470610,
+      "first_frames_dt_x_y_keys_raw_time": [
+        [
+          0,
+          256.0,
+          -500.0,
+          0,
+          0
+        ],
+        [
+          -1,
+          256.0,
+          -500.0,
+          0,
+          -1
+        ],
+        [
+          -1351,
+          240.3168,
+          532.8755,
+          0,
+          -1352
+        ],
+        [
+          1,
+          240.3164,
+          532.8762,
+          0,
+          -1351
+        ],
+        [
+          1,
+          240.316,
+          532.8768,
+          0,
+          -1350
+        ]
+      ],
+      "rng_seed": 2361377,
+      "xy_minmax": [
+        -0.3249512,
+        578.6667,
+        -500.0,
+        533.0657
+      ],
+      "trailer_bytes": 8,
+      "status": "audited",
+      "osrparse_status": "ok",
+      "osrparse_frames": 613900,
+      "selection": "largest"
+    }
+  ],
+  "smallest_npy": {
+    "source_bytes": 128,
+    "header": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        0,
+        5
+      ]
+    }
+  },
+  "smallest_beatmap": {
+    "source_bytes": 0,
+    "empty": true
+  },
+  "limits": "Two OSR, max2MiB source/16MiB decoded each; one NPY header; map metadata only.",
+  "limitations": [
+    "Extremes chosen by size; not population sample.",
+    "No NPY column semantics inferred.",
+    "No full replay decoding or training."
+  ]
+}

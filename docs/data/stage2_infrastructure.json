@@ -1,0 +1,9 @@
+{
+  "external_root": "$OUTPUT_ROOT",
+  "filesystem": "ntfs3  ${MEDIA_ROOT}/ADATA HD710 PRO",
+  "probe_bytes": 1048576,
+  "read_write_fsync_replace_sha256": "PASS",
+  "elapsed_seconds": 0.04323399899999458,
+  "external_free_bytes": 1520846348288,
+  "internal_free_bytes": 14214516736
+}

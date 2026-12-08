@@ -1,0 +1,3 @@
+# Dependencia efectivamente usada en Etapa 1; Python 3.12.3.
+# No incluye ni afirma instalación del entorno PySpark definitivo.
+osrparse==7.0.1

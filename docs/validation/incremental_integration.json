@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "fixture_only": true,
+  "scenarios": [
+    {
+      "scenario": "A",
+      "metrics": {
+        "files_selected": 1,
+        "files_attempted": 1,
+        "files_succeeded": 1,
+        "files_failed": 0,
+        "files_reused": 0,
+        "osr_bytes_processed": 190,
+        "source_verification_bytes": 190,
+        "replays_effective": 1,
+        "frames_effective": 5,
+        "cursor_frames_effective": 2,
+        "frames_new": 5,
+        "output_parquet_bytes": 12363,
+        "stored_source_units_in_referenced_batches": 1,
+        "elapsed_seconds": 1.380693242999996,
+        "replays_per_second_new": 0.7242738421947958,
+        "frames_per_second_new": 3.621369210973979
+      }
+    },
+    {
+      "scenario": "A+B",
+      "metrics": {
+        "files_selected": 2,
+        "files_attempted": 1,
+        "files_succeeded": 2,
+        "files_failed": 0,
+        "files_reused": 1,
+        "osr_bytes_processed": 191,
+        "source_verification_bytes": 381,
+        "replays_effective": 2,
+        "frames_effective": 10,
+        "cursor_frames_effective": 4,
+        "frames_new": 5,
+        "output_parquet_bytes": 24692,
+        "stored_source_units_in_referenced_batches": 2,
+        "elapsed_seconds": 0.6032953339999949,
+        "replays_per_second_new": 1.6575629606974691,
+        "frames_per_second_new": 8.287814803487345
+      }
+    },
+    {
+      "scenario": "rerun-resource-change",
+      "metrics": {
+        "files_selected": 2,
+        "files_attempted": 0,
+        "files_succeeded": 2,
+        "files_failed": 0,
+        "files_reused": 2,
+        "osr_bytes_processed": 0,
+        "source_verification_bytes": 381,
+        "replays_effective": 2,
+        "frames_effective": 10,
+        "cursor_frames_effective": 4,
+        "frames_new": 0,
+        "output_parquet_bytes": 24692,
+        "stored_source_units_in_referenced_batches": 2,
+        "elapsed_seconds": 0.004431924000073195,
+        "replays_per_second_new": 0.0,
+        "frames_per_second_new": 0.0
+      }
+    },
+    {
+      "scenario": "recover-after-unpublished-write",
+      "metrics": {
+        "files_selected": 3,
+        "files_attempted": 1,
+        "files_succeeded": 3,
+        "files_failed": 0,
+        "files_reused": 2,
+        "osr_bytes_processed": 192,
+        "source_verification_bytes": 573,
+        "replays_effective": 3,
+        "frames_effective": 15,
+        "cursor_frames_effective": 6,
+        "frames_new": 5,
+        "output_parquet_bytes": 37018,
+        "stored_source_units_in_referenced_batches": 3,
+        "elapsed_seconds": 0.5309182599999076,
+        "replays_per_second_new": 1.8835291142560704,
+        "frames_per_second_new": 9.417645571280351
+      }
+    },
+    {
+      "scenario": "checksum-repair",
+      "metrics": {
+        "files_selected": 3,
+        "files_attempted": 1,
+        "files_succeeded": 3,
+        "files_failed": 0,
+        "files_reused": 2,
+        "osr_bytes_processed": 190,
+        "source_verification_bytes": 573,
+        "replays_effective": 3,
+        "frames_effective": 15,
+        "cursor_frames_effective": 6,
+        "frames_new": 5,
+        "output_parquet_bytes": 37018,
+        "stored_source_units_in_referenced_batches": 3,
+        "elapsed_seconds": 0.5568215920000057,
+        "replays_per_second_new": 1.7959073684771725,
+        "frames_per_second_new": 8.979536842385862
+      }
+    },
+    {
+      "scenario": "corrupt-input-recorded",
+      "metrics": {
+        "files_selected": 4,
+        "files_attempted": 1,
+        "files_succeeded": 3,
+        "files_failed": 1,
+        "files_reused": 3,
+        "osr_bytes_processed": 0,
+        "source_verification_bytes": 594,
+        "replays_effective": 3,
+        "frames_effective": 15,
+        "cursor_frames_effective": 6,
+        "frames_new": 0,
+        "output_parquet_bytes": 45210,
+        "stored_source_units_in_referenced_batches": 4,
+        "elapsed_seconds": 0.551869522999823,
+        "replays_per_second_new": 1.81202251315538,
+        "frames_per_second_new": 0.0
+      }
+    },
+    {
+      "scenario": "shared-batch-three-units-shrink-to-one",
+      "metrics": {
+        "files_selected": 1,
+        "files_attempted": 0,
+        "files_succeeded": 1,
+        "files_failed": 0,
+        "files_reused": 1,
+        "osr_bytes_processed": 0,
+        "source_verification_bytes": 190,
+        "replays_effective": 1,
+        "frames_effective": 5,
+        "cursor_frames_effective": 2,
+        "frames_new": 0,
+        "output_parquet_bytes": 12965,
+        "stored_source_units_in_referenced_batches": 3,
+        "elapsed_seconds": 0.002133830000047965,
+        "replays_per_second_new": 0.0,
+        "frames_per_second_new": 0.0
+      }
+    }
+  ],
+  "limitations": [
+    "Local Spark, single host.",
+    "One bounded synthetic integration scenario, no filesystem power-loss test."
+  ]
+}

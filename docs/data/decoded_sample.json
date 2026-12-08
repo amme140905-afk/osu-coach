@@ -1,0 +1,2487 @@
+{
+  "schema_version": "sample_v1",
+  "osrparse_version": "7.0.1",
+  "selection": "first encountered distinct index mods; deliberate coverage sample, NOT population random",
+  "budget": {
+    "max_files": 24,
+    "max_input_bytes": 16777216,
+    "max_payload_bytes_per_file": 33554432
+  },
+  "files_selected": 24,
+  "files_attempted": 24,
+  "files_succeeded": 24,
+  "osr_input_bytes_read": 1371241,
+  "map_bytes_read": 834895,
+  "index_bytes_read": null,
+  "decoded_frames": 244639,
+  "raw_payload_bytes": 5514575,
+  "typed_bytes_estimate": 9785560,
+  "typed_expansion_ratio": 7.1362802016567475,
+  "full_typed_projection_bytes_biased_sample": 165924196459.22662,
+  "zlib_proxy_bytes_excluding_dt": 2178964,
+  "dt_ms": {
+    "count": 244639,
+    "min": -34795,
+    "p50": 16,
+    "p95": 26,
+    "max": 34628
+  },
+  "elapsed_seconds": 2.3777105869994557,
+  "samples": [
+    {
+      "row_number_zero_based": 0,
+      "status": "ok",
+      "input_bytes": 111659,
+      "map_bytes_read": 106471,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 0,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 0,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 531261,
+      "raw_event_count_including_special": 24199,
+      "decoded_frames": 24196,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 24198,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 2145986
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 24196,
+        "min": 0,
+        "p50": 16,
+        "p95": 18,
+        "max": 42
+      },
+      "dt_negative": 0,
+      "dt_zero": 3,
+      "sum_decoded_dt_ms": 321740,
+      "sum_raw_non_rng_dt_ms": 321739,
+      "x": {
+        "count": 24196,
+        "min": -165.7778,
+        "p50": 247.5556,
+        "p95": 464.0,
+        "max": 521.7778
+      },
+      "y": {
+        "count": 24196,
+        "min": -56.0,
+        "p50": 176.8889,
+        "p95": 335.5555,
+        "max": 384.4445
+      },
+      "outside_standard_playfield": 247,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 8331,
+        "1": 110,
+        "5": 7668,
+        "11": 96,
+        "15": 2538,
+        "10": 5453
+      },
+      "first_three_decoded": [
+        {
+          "dt": 2,
+          "x": 82.66666,
+          "y": 88.44444,
+          "keys": 0
+        },
+        {
+          "dt": 14,
+          "x": 157.3333,
+          "y": 134.2222,
+          "keys": 0
+        },
+        {
+          "dt": 0,
+          "x": 219.5556,
+          "y": 177.7778,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 967840,
+      "zlib_proxy_bytes_excluding_dt": 179930,
+      "decode_and_audit_seconds": 0.2907890659989789
+    },
+    {
+      "row_number_zero_based": 2,
+      "status": "ok",
+      "input_bytes": 22675,
+      "map_bytes_read": 14787,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 72,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 72,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 99901,
+      "raw_event_count_including_special": 4469,
+      "decoded_frames": 4466,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 4468,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 1461655
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 4466,
+        "min": -1766,
+        "p50": 23,
+        "p95": 29,
+        "max": 101
+      },
+      "dt_negative": 2,
+      "dt_zero": 0,
+      "sum_decoded_dt_ms": 92253,
+      "sum_raw_non_rng_dt_ms": 92252,
+      "x": {
+        "count": 4466,
+        "min": -32.44444,
+        "p50": 244.8889,
+        "p95": 419.5555,
+        "max": 498.2222
+      },
+      "y": {
+        "count": 4466,
+        "min": -17.33333,
+        "p50": 187.1111,
+        "p95": 348.0,
+        "max": 398.2222
+      },
+      "outside_standard_playfield": 74,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "5": 1889,
+        "15": 873,
+        "10": 1538,
+        "0": 166
+      },
+      "first_three_decoded": [
+        {
+          "dt": -1766,
+          "x": 158.2222,
+          "y": 213.7778,
+          "keys": 5
+        },
+        {
+          "dt": 6,
+          "x": 164.4444,
+          "y": 234.6667,
+          "keys": 15
+        },
+        {
+          "dt": 6,
+          "x": 164.4444,
+          "y": 234.6667,
+          "keys": 15
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 178640,
+      "zlib_proxy_bytes_excluding_dt": 33183,
+      "decode_and_audit_seconds": 0.04027788299936219
+    },
+    {
+      "row_number_zero_based": 6,
+      "status": "ok",
+      "input_bytes": 25130,
+      "map_bytes_read": 15156,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 8,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 8,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 116105,
+      "raw_event_count_including_special": 5098,
+      "decoded_frames": 5095,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 5097,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 0
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 5095,
+        "min": -1576,
+        "p50": 16,
+        "p95": 20,
+        "max": 33
+      },
+      "dt_negative": 1,
+      "dt_zero": 1,
+      "sum_decoded_dt_ms": 73373,
+      "sum_raw_non_rng_dt_ms": 73372,
+      "x": {
+        "count": 5095,
+        "min": -6.263048,
+        "p50": 231.3361,
+        "p95": 443.7321,
+        "max": 508.5309
+      },
+      "y": {
+        "count": 5095,
+        "min": 111.854,
+        "p50": 194.0549,
+        "p95": 257.653,
+        "max": 272.053
+      },
+      "outside_standard_playfield": 8,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 1951,
+        "5": 2331,
+        "15": 148,
+        "10": 665
+      },
+      "first_three_decoded": [
+        {
+          "dt": -1576,
+          "x": 102.9361,
+          "y": 208.4525,
+          "keys": 0
+        },
+        {
+          "dt": 14,
+          "x": 101.7361,
+          "y": 213.8524,
+          "keys": 0
+        },
+        {
+          "dt": 16,
+          "x": 99.93617,
+          "y": 218.6523,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 203800,
+      "zlib_proxy_bytes_excluding_dt": 48041,
+      "decode_and_audit_seconds": 0.052249937998567475
+    },
+    {
+      "row_number_zero_based": 13,
+      "status": "ok",
+      "input_bytes": 7668,
+      "map_bytes_read": 3061,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 1112,
+      "mods_xor": 512,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 1624,
+      "mods_index_match": false,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 34404,
+      "raw_event_count_including_special": 1547,
+      "decoded_frames": 1544,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1546,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 3853634
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 1544,
+        "min": -1685,
+        "p50": 24,
+        "p95": 38,
+        "max": 67
+      },
+      "dt_negative": 1,
+      "dt_zero": 0,
+      "sum_decoded_dt_ms": 37069,
+      "sum_raw_non_rng_dt_ms": 37068,
+      "x": {
+        "count": 1544,
+        "min": 5.333333,
+        "p50": 256.4445,
+        "p95": 442.6667,
+        "max": 500.4445
+      },
+      "y": {
+        "count": 1544,
+        "min": 11.55556,
+        "p50": 199.5556,
+        "p95": 338.2222,
+        "max": 388.8889
+      },
+      "outside_standard_playfield": 7,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 606,
+        "5": 540,
+        "10": 398
+      },
+      "first_three_decoded": [
+        {
+          "dt": -1685,
+          "x": 115.5556,
+          "y": 277.3333,
+          "keys": 0
+        },
+        {
+          "dt": 26,
+          "x": 108.4444,
+          "y": 279.5555,
+          "keys": 0
+        },
+        {
+          "dt": 25,
+          "x": 104.4444,
+          "y": 280.0,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 61760,
+      "zlib_proxy_bytes_excluding_dt": 11398,
+      "decode_and_audit_seconds": 0.011538997001480311
+    },
+    {
+      "row_number_zero_based": 15,
+      "status": "ok",
+      "input_bytes": 31162,
+      "map_bytes_read": 20385,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 24,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 24,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 144320,
+      "raw_event_count_including_special": 6584,
+      "decoded_frames": 6581,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 6583,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 5032949
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 6581,
+        "min": -606,
+        "p50": 16,
+        "p95": 17,
+        "max": 41
+      },
+      "dt_negative": 1,
+      "dt_zero": 44,
+      "sum_decoded_dt_ms": 90274,
+      "sum_raw_non_rng_dt_ms": 90273,
+      "x": {
+        "count": 6581,
+        "min": -12.44444,
+        "p50": 246.2222,
+        "p95": 440.8889,
+        "max": 535.1111
+      },
+      "y": {
+        "count": 6581,
+        "min": -5.333333,
+        "p50": 181.7778,
+        "p95": 328.4445,
+        "max": 388.8889
+      },
+      "outside_standard_playfield": 78,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "10": 1869,
+        "0": 2198,
+        "5": 2467,
+        "15": 7,
+        "1": 35,
+        "11": 5
+      },
+      "first_three_decoded": [
+        {
+          "dt": -606,
+          "x": 175.1111,
+          "y": 182.2222,
+          "keys": 10
+        },
+        {
+          "dt": 1,
+          "x": 175.1111,
+          "y": 182.2222,
+          "keys": 10
+        },
+        {
+          "dt": 17,
+          "x": 176.0,
+          "y": 184.4444,
+          "keys": 10
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 263240,
+      "zlib_proxy_bytes_excluding_dt": 49839,
+      "decode_and_audit_seconds": 0.06149883000034606
+    },
+    {
+      "row_number_zero_based": 17,
+      "status": "ok",
+      "input_bytes": 116543,
+      "map_bytes_read": 95481,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 10,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 10,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 455632,
+      "raw_event_count_including_special": 19950,
+      "decoded_frames": 19947,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": 21210,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 19949,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 4772960
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 19947,
+        "min": -22687,
+        "p50": 15,
+        "p95": 19,
+        "max": 22276
+      },
+      "dt_negative": 1,
+      "dt_zero": 0,
+      "sum_decoded_dt_ms": 268396,
+      "sum_raw_non_rng_dt_ms": 289606,
+      "x": {
+        "count": 19947,
+        "min": -34.07137,
+        "p50": 254.8766,
+        "p95": 450.1109,
+        "max": 553.0104
+      },
+      "y": {
+        "count": 19947,
+        "min": -0.1647627,
+        "p50": 210.2296,
+        "p95": 347.1231,
+        "max": 390.3041
+      },
+      "outside_standard_playfield": 75,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 6101,
+        "5": 8140,
+        "10": 4410,
+        "15": 1279,
+        "16": 17
+      },
+      "first_three_decoded": [
+        {
+          "dt": -22687,
+          "x": 500.6407,
+          "y": 381.1189,
+          "keys": 0
+        },
+        {
+          "dt": 17,
+          "x": 500.6407,
+          "y": 381.1189,
+          "keys": 0
+        },
+        {
+          "dt": 16,
+          "x": 500.6407,
+          "y": 381.1189,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 797880,
+      "zlib_proxy_bytes_excluding_dt": 189928,
+      "decode_and_audit_seconds": 0.15671892200043658
+    },
+    {
+      "row_number_zero_based": 20,
+      "status": "ok",
+      "input_bytes": 62399,
+      "map_bytes_read": 37317,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 16,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 16,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 313291,
+      "raw_event_count_including_special": 14405,
+      "decoded_frames": 14402,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 14404,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 4215657
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 14402,
+        "min": -1492,
+        "p50": 16,
+        "p95": 17,
+        "max": 19
+      },
+      "dt_negative": 1,
+      "dt_zero": 42,
+      "sum_decoded_dt_ms": 193327,
+      "sum_raw_non_rng_dt_ms": 193326,
+      "x": {
+        "count": 14402,
+        "min": -12.0,
+        "p50": 248.0,
+        "p95": 456.8889,
+        "max": 524.4445
+      },
+      "y": {
+        "count": 14402,
+        "min": -56.0,
+        "p50": 175.5556,
+        "p95": 328.4445,
+        "max": 386.6667
+      },
+      "outside_standard_playfield": 77,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "10": 991,
+        "0": 6036,
+        "5": 6262,
+        "15": 1107,
+        "1": 6
+      },
+      "first_three_decoded": [
+        {
+          "dt": -1492,
+          "x": 148.0,
+          "y": 128.0,
+          "keys": 10
+        },
+        {
+          "dt": 6,
+          "x": 148.0,
+          "y": 128.0,
+          "keys": 10
+        },
+        {
+          "dt": 17,
+          "x": 147.1111,
+          "y": 124.8889,
+          "keys": 10
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 576080,
+      "zlib_proxy_bytes_excluding_dt": 101730,
+      "decode_and_audit_seconds": 0.11595292900165077
+    },
+    {
+      "row_number_zero_based": 33,
+      "status": "ok",
+      "input_bytes": 82863,
+      "map_bytes_read": 59957,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 64,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 64,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 286391,
+      "raw_event_count_including_special": 12459,
+      "decoded_frames": 12456,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": 3816,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 12458,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 0
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 12456,
+        "min": -18,
+        "p50": 23,
+        "p95": 28,
+        "max": 84
+      },
+      "dt_negative": 2,
+      "dt_zero": 0,
+      "sum_decoded_dt_ms": 251281,
+      "sum_raw_non_rng_dt_ms": 255097,
+      "x": {
+        "count": 12456,
+        "min": -32.02253,
+        "p50": 264.865,
+        "p95": 434.2739,
+        "max": 526.679
+      },
+      "y": {
+        "count": 12456,
+        "min": -56.0,
+        "p50": 181.1768,
+        "p95": 338.8466,
+        "max": 403.3703
+      },
+      "outside_standard_playfield": 191,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 3927,
+        "10": 4170,
+        "5": 4236,
+        "15": 123
+      },
+      "first_three_decoded": [
+        {
+          "dt": 84,
+          "x": 321.3333,
+          "y": -56.0,
+          "keys": 0
+        },
+        {
+          "dt": 4,
+          "x": 321.3333,
+          "y": -56.0,
+          "keys": 0
+        },
+        {
+          "dt": 12,
+          "x": 321.3333,
+          "y": -56.0,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 498240,
+      "zlib_proxy_bytes_excluding_dt": 140755,
+      "decode_and_audit_seconds": 0.23061291699923459
+    },
+    {
+      "row_number_zero_based": 40,
+      "status": "ok",
+      "input_bytes": 164410,
+      "map_bytes_read": 77267,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 1,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 1,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 497060,
+      "raw_event_count_including_special": 21728,
+      "decoded_frames": 21725,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 21727,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 9496057
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 21725,
+        "min": 0,
+        "p50": 15,
+        "p95": 22,
+        "max": 92
+      },
+      "dt_negative": 0,
+      "dt_zero": 2,
+      "sum_decoded_dt_ms": 321328,
+      "sum_raw_non_rng_dt_ms": 321327,
+      "x": {
+        "count": 21725,
+        "min": -170.6667,
+        "p50": 264.9665,
+        "p95": 465.0397,
+        "max": 538.3063
+      },
+      "y": {
+        "count": 21725,
+        "min": -56.0,
+        "p50": 180.3848,
+        "p95": 334.7088,
+        "max": 402.3669
+      },
+      "outside_standard_playfield": 318,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 6659,
+        "1": 169,
+        "5": 9102,
+        "15": 2005,
+        "10": 2261,
+        "17": 77,
+        "16": 1452
+      },
+      "first_three_decoded": [
+        {
+          "dt": 16,
+          "x": 263.2525,
+          "y": 67.08702,
+          "keys": 0
+        },
+        {
+          "dt": 0,
+          "x": 263.2525,
+          "y": 67.08702,
+          "keys": 0
+        },
+        {
+          "dt": 0,
+          "x": 263.2525,
+          "y": 67.08702,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 869000,
+      "zlib_proxy_bytes_excluding_dt": 261658,
+      "decode_and_audit_seconds": 0.21964021600069827
+    },
+    {
+      "row_number_zero_based": 59,
+      "status": "ok",
+      "input_bytes": 64299,
+      "map_bytes_read": 49200,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 1098,
+      "mods_xor": 512,
+      "mode": 0,
+      "game_version": 20220424,
+      "mods": 1610,
+      "mods_index_match": false,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 333967,
+      "raw_event_count_including_special": 15007,
+      "decoded_frames": 15004,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 15006,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 526402
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 15004,
+        "min": 0,
+        "p50": 24,
+        "p95": 26,
+        "max": 61
+      },
+      "dt_negative": 0,
+      "dt_zero": 2,
+      "sum_decoded_dt_ms": 296504,
+      "sum_raw_non_rng_dt_ms": 296503,
+      "x": {
+        "count": 15004,
+        "min": -170.6667,
+        "p50": 260.0,
+        "p95": 447.5555,
+        "max": 682.2222
+      },
+      "y": {
+        "count": 15004,
+        "min": -56.0,
+        "p50": 183.1111,
+        "p95": 322.6667,
+        "max": 423.5555
+      },
+      "outside_standard_playfield": 211,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 4033,
+        "10": 4554,
+        "15": 3207,
+        "5": 3206,
+        "2": 4
+      },
+      "first_three_decoded": [
+        {
+          "dt": 23,
+          "x": 249.3333,
+          "y": 182.2222,
+          "keys": 0
+        },
+        {
+          "dt": 0,
+          "x": 245.7778,
+          "y": 180.4444,
+          "keys": 0
+        },
+        {
+          "dt": 19,
+          "x": 243.1111,
+          "y": 168.0,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 600160,
+      "zlib_proxy_bytes_excluding_dt": 98239,
+      "decode_and_audit_seconds": 0.14486694100196473
+    },
+    {
+      "row_number_zero_based": 74,
+      "status": "ok",
+      "input_bytes": 107243,
+      "map_bytes_read": 46492,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 4112,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 4112,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 401140,
+      "raw_event_count_including_special": 17384,
+      "decoded_frames": 17381,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 17383,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 4416392
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 17381,
+        "min": -1390,
+        "p50": 16,
+        "p95": 19,
+        "max": 76
+      },
+      "dt_negative": 1,
+      "dt_zero": 0,
+      "sum_decoded_dt_ms": 245383,
+      "sum_raw_non_rng_dt_ms": 245382,
+      "x": {
+        "count": 17381,
+        "min": -38.04976,
+        "p50": 246.0472,
+        "p95": 438.6152,
+        "max": 521.0512
+      },
+      "y": {
+        "count": 17381,
+        "min": -55.37011,
+        "p50": 188.336,
+        "p95": 342.9648,
+        "max": 393.1943
+      },
+      "outside_standard_playfield": 473,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "15": 2991,
+        "10": 5422,
+        "5": 4927,
+        "0": 3598,
+        "11": 31,
+        "1": 412
+      },
+      "first_three_decoded": [
+        {
+          "dt": -1390,
+          "x": -30.78058,
+          "y": -55.37011,
+          "keys": 15
+        },
+        {
+          "dt": 18,
+          "x": -33.15153,
+          "y": -55.37011,
+          "keys": 15
+        },
+        {
+          "dt": 10,
+          "x": -37.21601,
+          "y": -55.37011,
+          "keys": 10
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 695240,
+      "zlib_proxy_bytes_excluding_dt": 189366,
+      "decode_and_audit_seconds": 0.11804745699919295
+    },
+    {
+      "row_number_zero_based": 76,
+      "status": "ok",
+      "input_bytes": 56971,
+      "map_bytes_read": 36574,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 73,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 73,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 256420,
+      "raw_event_count_including_special": 11139,
+      "decoded_frames": 11136,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": 3898,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 11138,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 16280113
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 11136,
+        "min": -3876,
+        "p50": 24,
+        "p95": 28,
+        "max": 2197
+      },
+      "dt_negative": 2,
+      "dt_zero": 1,
+      "sum_decoded_dt_ms": 229529,
+      "sum_raw_non_rng_dt_ms": 233427,
+      "x": {
+        "count": 11136,
+        "min": -158.4505,
+        "p50": 251.9126,
+        "p95": 429.7741,
+        "max": 503.012
+      },
+      "y": {
+        "count": 11136,
+        "min": -7.372436,
+        "p50": 179.7894,
+        "p95": 330.9126,
+        "max": 412.2901
+      },
+      "outside_standard_playfield": 52,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 2930,
+        "1": 20,
+        "5": 4149,
+        "15": 41,
+        "10": 3996
+      },
+      "first_three_decoded": [
+        {
+          "dt": -3876,
+          "x": 279.8126,
+          "y": 198.3874,
+          "keys": 0
+        },
+        {
+          "dt": 14,
+          "x": 279.8126,
+          "y": 198.3874,
+          "keys": 0
+        },
+        {
+          "dt": 16,
+          "x": 279.8126,
+          "y": 198.3874,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 445440,
+      "zlib_proxy_bytes_excluding_dt": 90050,
+      "decode_and_audit_seconds": 0.09043244699932984
+    },
+    {
+      "row_number_zero_based": 104,
+      "status": "ok",
+      "input_bytes": 13921,
+      "map_bytes_read": 4036,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 1024,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 1024,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 63402,
+      "raw_event_count_including_special": 2865,
+      "decoded_frames": 2862,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": 20097,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 2864,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 3964740
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 2862,
+        "min": -8,
+        "p50": 16,
+        "p95": 20,
+        "max": 48
+      },
+      "dt_negative": 1,
+      "dt_zero": 0,
+      "sum_decoded_dt_ms": 43674,
+      "sum_raw_non_rng_dt_ms": 63771,
+      "x": {
+        "count": 2862,
+        "min": -5.093746,
+        "p50": 258.8125,
+        "p95": 442.5625,
+        "max": 522.7187
+      },
+      "y": {
+        "count": 2862,
+        "min": 17.28126,
+        "p50": 190.7188,
+        "p95": 324.7813,
+        "max": 364.1563
+      },
+      "outside_standard_playfield": 35,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 1352,
+        "5": 1100,
+        "10": 388,
+        "15": 22
+      },
+      "first_three_decoded": [
+        {
+          "dt": -8,
+          "x": 241.9375,
+          "y": 160.25,
+          "keys": 0
+        },
+        {
+          "dt": 12,
+          "x": 242.4063,
+          "y": 160.25,
+          "keys": 0
+        },
+        {
+          "dt": 9,
+          "x": 242.4063,
+          "y": 159.7813,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 114480,
+      "zlib_proxy_bytes_excluding_dt": 18974,
+      "decode_and_audit_seconds": 0.028350701999443118
+    },
+    {
+      "row_number_zero_based": 144,
+      "status": "ok",
+      "input_bytes": 13572,
+      "map_bytes_read": 4036,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 1025,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 1025,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 64571,
+      "raw_event_count_including_special": 2908,
+      "decoded_frames": 2905,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": 20097,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 2907,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 1577726
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 2905,
+        "min": -56,
+        "p50": 16,
+        "p95": 20,
+        "max": 45
+      },
+      "dt_negative": 1,
+      "dt_zero": 0,
+      "sum_decoded_dt_ms": 44640,
+      "sum_raw_non_rng_dt_ms": 64737,
+      "x": {
+        "count": 2905,
+        "min": -1.031246,
+        "p50": 251.1563,
+        "p95": 430.2187,
+        "max": 510.8437
+      },
+      "y": {
+        "count": 2905,
+        "min": 14.00001,
+        "p50": 179.9375,
+        "p95": 312.5938,
+        "max": 347.75
+      },
+      "outside_standard_playfield": 7,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 1367,
+        "5": 262,
+        "15": 25,
+        "10": 1251
+      },
+      "first_three_decoded": [
+        {
+          "dt": -56,
+          "x": 336.0,
+          "y": 160.7188,
+          "keys": 0
+        },
+        {
+          "dt": 8,
+          "x": 336.0,
+          "y": 160.7188,
+          "keys": 0
+        },
+        {
+          "dt": 9,
+          "x": 336.9375,
+          "y": 159.3125,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 116200,
+      "zlib_proxy_bytes_excluding_dt": 18845,
+      "decode_and_audit_seconds": 0.04562806200192426
+    },
+    {
+      "row_number_zero_based": 146,
+      "status": "ok",
+      "input_bytes": 37214,
+      "map_bytes_read": 19981,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 2,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 2,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 149846,
+      "raw_event_count_including_special": 6565,
+      "decoded_frames": 6562,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": 8929,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 6564,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 1174563
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 6562,
+        "min": -8914,
+        "p50": 16,
+        "p95": 18,
+        "max": 8424
+      },
+      "dt_negative": 1,
+      "dt_zero": 2,
+      "sum_decoded_dt_ms": 90114,
+      "sum_raw_non_rng_dt_ms": 99043,
+      "x": {
+        "count": 6562,
+        "min": -31.57813,
+        "p50": 259.125,
+        "p95": 453.9427,
+        "max": 518.2396
+      },
+      "y": {
+        "count": 6562,
+        "min": -2.826172,
+        "p50": 212.4326,
+        "p95": 347.7842,
+        "max": 405.499
+      },
+      "outside_standard_playfield": 62,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "1": 59,
+        "0": 2471,
+        "5": 2086,
+        "11": 63,
+        "10": 1772,
+        "15": 111
+      },
+      "first_three_decoded": [
+        {
+          "dt": -8914,
+          "x": 276.4688,
+          "y": 245.4063,
+          "keys": 1
+        },
+        {
+          "dt": 0,
+          "x": 277.6146,
+          "y": 246.5488,
+          "keys": 1
+        },
+        {
+          "dt": 0,
+          "x": 281.026,
+          "y": 250.2402,
+          "keys": 1
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 262480,
+      "zlib_proxy_bytes_excluding_dt": 57442,
+      "decode_and_audit_seconds": 0.09035690800010343
+    },
+    {
+      "row_number_zero_based": 154,
+      "status": "ok",
+      "input_bytes": 42318,
+      "map_bytes_read": 30417,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 65,
+      "mods_xor": 512,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 577,
+      "mods_index_match": false,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 193571,
+      "raw_event_count_including_special": 8786,
+      "decoded_frames": 8783,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 8785,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 8637920
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 8783,
+        "min": -1348,
+        "p50": 24,
+        "p95": 27,
+        "max": 40
+      },
+      "dt_negative": 1,
+      "dt_zero": 2,
+      "sum_decoded_dt_ms": 172342,
+      "sum_raw_non_rng_dt_ms": 172341,
+      "x": {
+        "count": 8783,
+        "min": -2.666667,
+        "p50": 242.6667,
+        "p95": 424.0,
+        "max": 532.8889
+      },
+      "y": {
+        "count": 8783,
+        "min": -56.0,
+        "p50": 182.2222,
+        "p95": 321.3333,
+        "max": 423.5555
+      },
+      "outside_standard_playfield": 224,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 2376,
+        "10": 3329,
+        "5": 2218,
+        "15": 628,
+        "1": 232
+      },
+      "first_three_decoded": [
+        {
+          "dt": -1348,
+          "x": 244.0,
+          "y": 286.6667,
+          "keys": 0
+        },
+        {
+          "dt": 24,
+          "x": 244.4444,
+          "y": 286.6667,
+          "keys": 0
+        },
+        {
+          "dt": 23,
+          "x": 244.4444,
+          "y": 285.3333,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 351320,
+      "zlib_proxy_bytes_excluding_dt": 63831,
+      "decode_and_audit_seconds": 0.07156528199993772
+    },
+    {
+      "row_number_zero_based": 156,
+      "status": "ok",
+      "input_bytes": 52411,
+      "map_bytes_read": 33124,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 66,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 66,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 217188,
+      "raw_event_count_including_special": 9471,
+      "decoded_frames": 9468,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": 8732,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 9470,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 392069
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 9468,
+        "min": -8710,
+        "p50": 24,
+        "p95": 27,
+        "max": 7572
+      },
+      "dt_negative": 2,
+      "dt_zero": 2,
+      "sum_decoded_dt_ms": 186861,
+      "sum_raw_non_rng_dt_ms": 195593,
+      "x": {
+        "count": 9468,
+        "min": -3.140625,
+        "p50": 250.5833,
+        "p95": 441.4427,
+        "max": 524.7761
+      },
+      "y": {
+        "count": 9468,
+        "min": -5.667969,
+        "p50": 192.5254,
+        "p95": 338.1162,
+        "max": 384.4639
+      },
+      "outside_standard_playfield": 34,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 2283,
+        "1": 63,
+        "5": 3676,
+        "10": 3013,
+        "15": 433
+      },
+      "first_three_decoded": [
+        {
+          "dt": -8710,
+          "x": 235.7917,
+          "y": 35.8457,
+          "keys": 0
+        },
+        {
+          "dt": 0,
+          "x": 238.6302,
+          "y": 36.98828,
+          "keys": 0
+        },
+        {
+          "dt": 0,
+          "x": 240.0625,
+          "y": 37.2666,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 378720,
+      "zlib_proxy_bytes_excluding_dt": 80734,
+      "decode_and_audit_seconds": 0.09027132499977597
+    },
+    {
+      "row_number_zero_based": 165,
+      "status": "ok",
+      "input_bytes": 72565,
+      "map_bytes_read": 22987,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 80,
+      "mods_xor": 512,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 592,
+      "mods_index_match": false,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 248313,
+      "raw_event_count_including_special": 10831,
+      "decoded_frames": 10828,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 10830,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 9272115
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 10828,
+        "min": -4,
+        "p50": 23,
+        "p95": 28,
+        "max": 31
+      },
+      "dt_negative": 1,
+      "dt_zero": 20,
+      "sum_decoded_dt_ms": 222975,
+      "sum_raw_non_rng_dt_ms": 222974,
+      "x": {
+        "count": 10828,
+        "min": 24.90625,
+        "p50": 238.4479,
+        "p95": 433.6563,
+        "max": 491.3125
+      },
+      "y": {
+        "count": 10828,
+        "min": 11.40039,
+        "p50": 175.8877,
+        "p95": 319.8818,
+        "max": 371.1074
+      },
+      "outside_standard_playfield": 0,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 3237,
+        "5": 3459,
+        "10": 3441,
+        "15": 691
+      },
+      "first_three_decoded": [
+        {
+          "dt": -4,
+          "x": 249.3333,
+          "y": 148.4951,
+          "keys": 0
+        },
+        {
+          "dt": 0,
+          "x": 249.2292,
+          "y": 148.4805,
+          "keys": 0
+        },
+        {
+          "dt": 7,
+          "x": 249.1771,
+          "y": 148.2314,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 433120,
+      "zlib_proxy_bytes_excluding_dt": 99791,
+      "decode_and_audit_seconds": 0.11484631200073636
+    },
+    {
+      "row_number_zero_based": 168,
+      "status": "ok",
+      "input_bytes": 7736,
+      "map_bytes_read": 4530,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 256,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 256,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 32301,
+      "raw_event_count_including_special": 1673,
+      "decoded_frames": 1670,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": 11492,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1672,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 3396669
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 1670,
+        "min": -11472,
+        "p50": 12,
+        "p95": 13,
+        "max": 11277
+      },
+      "dt_negative": 1,
+      "dt_zero": 6,
+      "sum_decoded_dt_ms": 17388,
+      "sum_raw_non_rng_dt_ms": 28880,
+      "x": {
+        "count": 1670,
+        "min": -12.75,
+        "p50": 251.625,
+        "p95": 460.375,
+        "max": 510.375
+      },
+      "y": {
+        "count": 1670,
+        "min": 0.2500105,
+        "p50": 204.0,
+        "p95": 360.25,
+        "max": 413.375
+      },
+      "outside_standard_playfield": 18,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "10": 440,
+        "5": 453,
+        "15": 21,
+        "11": 24,
+        "0": 607,
+        "1": 125
+      },
+      "first_three_decoded": [
+        {
+          "dt": -11472,
+          "x": 247.25,
+          "y": 132.125,
+          "keys": 10
+        },
+        {
+          "dt": 0,
+          "x": 242.25,
+          "y": 135.25,
+          "keys": 10
+        },
+        {
+          "dt": 8,
+          "x": 241.0,
+          "y": 151.5,
+          "keys": 10
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 66800,
+      "zlib_proxy_bytes_excluding_dt": 11313,
+      "decode_and_audit_seconds": 0.01881934799894225
+    },
+    {
+      "row_number_zero_based": 215,
+      "status": "ok",
+      "input_bytes": 21988,
+      "map_bytes_read": 6145,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 4355,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 4355,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 67124,
+      "raw_event_count_including_special": 2922,
+      "decoded_frames": 2919,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 2921,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 1174806
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 2919,
+        "min": 1,
+        "p50": 13,
+        "p95": 14,
+        "max": 16
+      },
+      "dt_negative": 0,
+      "dt_zero": 0,
+      "sum_decoded_dt_ms": 33400,
+      "sum_raw_non_rng_dt_ms": 33399,
+      "x": {
+        "count": 2919,
+        "min": 7.402344,
+        "p50": 210.569,
+        "p95": 404.1523,
+        "max": 525.112
+      },
+      "y": {
+        "count": 2919,
+        "min": -354.5571,
+        "p50": 184.8928,
+        "p95": 346.2747,
+        "max": 409.9514
+      },
+      "outside_standard_playfield": 48,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "10": 976,
+        "0": 642,
+        "5": 1205,
+        "15": 96
+      },
+      "first_three_decoded": [
+        {
+          "dt": 12,
+          "x": 403.8529,
+          "y": 307.5632,
+          "keys": 10
+        },
+        {
+          "dt": 7,
+          "x": 402.6549,
+          "y": 315.0596,
+          "keys": 10
+        },
+        {
+          "dt": 13,
+          "x": 401.8763,
+          "y": 320.8208,
+          "keys": 10
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 116760,
+      "zlib_proxy_bytes_excluding_dt": 32762,
+      "decode_and_audit_seconds": 0.022698552002111683
+    },
+    {
+      "row_number_zero_based": 224,
+      "status": "ok",
+      "input_bytes": 37632,
+      "map_bytes_read": 18338,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 88,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 88,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 115403,
+      "raw_event_count_including_special": 5015,
+      "decoded_frames": 5012,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 5014,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 2681606
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 5012,
+        "min": 0,
+        "p50": 24,
+        "p95": 27,
+        "max": 30
+      },
+      "dt_negative": 0,
+      "dt_zero": 3,
+      "sum_decoded_dt_ms": 100159,
+      "sum_raw_non_rng_dt_ms": 100158,
+      "x": {
+        "count": 5012,
+        "min": -16.03187,
+        "p50": 261.5927,
+        "p95": 449.3306,
+        "max": 523.2878
+      },
+      "y": {
+        "count": 5012,
+        "min": -7.54621,
+        "p50": 179.0572,
+        "p95": 330.3837,
+        "max": 390.1122
+      },
+      "outside_standard_playfield": 29,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 1335,
+        "10": 1886,
+        "5": 1756,
+        "15": 35
+      },
+      "first_three_decoded": [
+        {
+          "dt": 23,
+          "x": 263.8542,
+          "y": 304.784,
+          "keys": 0
+        },
+        {
+          "dt": 0,
+          "x": 263.8542,
+          "y": 304.784,
+          "keys": 0
+        },
+        {
+          "dt": 0,
+          "x": 263.8542,
+          "y": 304.784,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 200480,
+      "zlib_proxy_bytes_excluding_dt": 60789,
+      "decode_and_audit_seconds": 0.03518331599843805
+    },
+    {
+      "row_number_zero_based": 228,
+      "status": "ok",
+      "input_bytes": 38124,
+      "map_bytes_read": 23106,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 17,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 17,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 187471,
+      "raw_event_count_including_special": 8373,
+      "decoded_frames": 8370,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": 5766,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 8372,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 361278
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 8370,
+        "min": -5766,
+        "p50": 16,
+        "p95": 18,
+        "max": 5742
+      },
+      "dt_negative": 1,
+      "dt_zero": 82,
+      "sum_decoded_dt_ms": 117140,
+      "sum_raw_non_rng_dt_ms": 122906,
+      "x": {
+        "count": 8370,
+        "min": -30.22222,
+        "p50": 257.3333,
+        "p95": 433.7778,
+        "max": 647.1111
+      },
+      "y": {
+        "count": 8370,
+        "min": -56.0,
+        "p50": 194.6667,
+        "p95": 340.4445,
+        "max": 391.5555
+      },
+      "outside_standard_playfield": 97,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "1": 64,
+        "5": 78,
+        "15": 17,
+        "11": 58,
+        "10": 5699,
+        "0": 2454
+      },
+      "first_three_decoded": [
+        {
+          "dt": -5766,
+          "x": 364.8889,
+          "y": 154.2222,
+          "keys": 1
+        },
+        {
+          "dt": 0,
+          "x": 376.0,
+          "y": 155.1111,
+          "keys": 1
+        },
+        {
+          "dt": 2,
+          "x": 399.1111,
+          "y": 161.7778,
+          "keys": 1
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 334800,
+      "zlib_proxy_bytes_excluding_dt": 59168,
+      "decode_and_audit_seconds": 0.055807085998822004
+    },
+    {
+      "row_number_zero_based": 449,
+      "status": "ok",
+      "input_bytes": 116450,
+      "map_bytes_read": 51737,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 9,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 9,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 394670,
+      "raw_event_count_including_special": 17218,
+      "decoded_frames": 17215,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": -1,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 17217,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 2258907
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 17215,
+        "min": -77,
+        "p50": 16,
+        "p95": 19,
+        "max": 49
+      },
+      "dt_negative": 1,
+      "dt_zero": 1,
+      "sum_decoded_dt_ms": 244202,
+      "sum_raw_non_rng_dt_ms": 244201,
+      "x": {
+        "count": 17215,
+        "min": -17.41146,
+        "p50": 238.1354,
+        "p95": 461.625,
+        "max": 539.6458
+      },
+      "y": {
+        "count": 17215,
+        "min": -8.392578,
+        "p50": 190.0791,
+        "p95": 354.9766,
+        "max": 403.1919
+      },
+      "outside_standard_playfield": 403,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "0": 5480,
+        "1": 62,
+        "5": 5434,
+        "15": 422,
+        "11": 13,
+        "10": 5804
+      },
+      "first_three_decoded": [
+        {
+          "dt": -77,
+          "x": 200.8698,
+          "y": 78.53125,
+          "keys": 0
+        },
+        {
+          "dt": 17,
+          "x": 200.8698,
+          "y": 78.53125,
+          "keys": 0
+        },
+        {
+          "dt": 17,
+          "x": 201.2604,
+          "y": 80.47949,
+          "keys": 0
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 688600,
+      "zlib_proxy_bytes_excluding_dt": 179479,
+      "decode_and_audit_seconds": 0.13160839099873556
+    },
+    {
+      "row_number_zero_based": 481,
+      "status": "ok",
+      "input_bytes": 64288,
+      "map_bytes_read": 54310,
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "mods_index": 25,
+      "mods_xor": 0,
+      "mode": 0,
+      "game_version": 20221104,
+      "mods": 25,
+      "mods_index_match": true,
+      "header_replay_hash_matches_index": false,
+      "content_md5_matches_index_replay_hash": true,
+      "header_beatmap_hash_matches_index": true,
+      "map_content_md5_matches_index": true,
+      "performance_score_matches_index": true,
+      "raw_payload_bytes": 310823,
+      "raw_event_count_including_special": 14115,
+      "decoded_frames": 14112,
+      "raw_special_events": [
+        {
+          "ordinal": 0,
+          "dt": 0,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 1,
+          "dt": 34798,
+          "x": 256.0,
+          "y": -500.0,
+          "keys": 0
+        },
+        {
+          "ordinal": 14114,
+          "dt": -12345,
+          "x": 0.0,
+          "y": 0.0,
+          "keys": 1934837
+        }
+      ],
+      "rng_seed_present": true,
+      "dt_ms": {
+        "count": 14112,
+        "min": -34795,
+        "p50": 16,
+        "p95": 17,
+        "max": 34628
+      },
+      "dt_negative": 1,
+      "dt_zero": 148,
+      "sum_decoded_dt_ms": 171783,
+      "sum_raw_non_rng_dt_ms": 206581,
+      "x": {
+        "count": 14112,
+        "min": -4.888889,
+        "p50": 265.7778,
+        "p95": 450.6667,
+        "max": 540.4445
+      },
+      "y": {
+        "count": 14112,
+        "min": -7.555555,
+        "p50": 190.6667,
+        "p95": 332.4445,
+        "max": 402.2222
+      },
+      "outside_standard_playfield": 63,
+      "nonfinite_xy": 0,
+      "keys_counts": {
+        "10": 5125,
+        "0": 2694,
+        "5": 4425,
+        "15": 1864,
+        "26": 4
+      },
+      "first_three_decoded": [
+        {
+          "dt": -34795,
+          "x": 387.1111,
+          "y": 189.7778,
+          "keys": 10
+        },
+        {
+          "dt": 0,
+          "x": 375.5555,
+          "y": 193.7778,
+          "keys": 10
+        },
+        {
+          "dt": 0,
+          "x": 360.4445,
+          "y": 200.0,
+          "keys": 10
+        }
+      ],
+      "typed_estimate_bytes_40_per_frame": 564480,
+      "zlib_proxy_bytes_excluding_dt": 101719,
+      "decode_and_audit_seconds": 0.10391356500258553
+    }
+  ],
+  "limitations": [
+    "Byte counters cover OSR and sampled maps only; index I/O and metadata I/O are not measured.",
+    "No claim of population prevalence: selection covers mods and early index rows.",
+    "Typed projection assumes 40 bytes/frame; excludes Parquet encoding, metadata, null masks, features, intermediates, retries and filesystem overhead.",
+    "zlib proxy is not measured Parquet and omits dt; cannot predict disk budget safely.",
+    "osrparse removes initialization events and RNG sentinel; raw counts are audited independently.",
+    "Sample input is capped, raw expansion capped 32 MiB/file before osrparse; no full dataset decoding."
+  ]
+}

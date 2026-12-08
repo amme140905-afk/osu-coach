@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Bronze full index count equals independent streaming CSV count",
+    "Bronze excludes private free-text fields",
+    "Bronze source CSV SHA256 recomputed independently",
+    "Silver raw counts reconcile independently",
+    "Silver successful replay count reconciles",
+    "Silver failures reconcile",
+    "Silver event keys unique",
+    "Silver source identities unique",
+    "Silver frame foreign keys resolve",
+    "Silver raw ordinals contiguous",
+    "RNG does not advance replay clock",
+    "Special events retain null decoder ordinal",
+    "Cursor count excludes markers and RNG",
+    "Silver persisted physical types correct",
+    "Source SHA256 and bytes match Silver",
+    "Independent raw decoder matches published counts and mods",
+    "Independent raw key-state distribution matches",
+    "Independent RNG value including zero matches",
+    "Source SHA256 and bytes match Silver",
+    "Independent raw decoder matches published counts and mods",
+    "Independent raw key-state distribution matches",
+    "Independent RNG value including zero matches",
+    "Source SHA256 and bytes match Silver",
+    "Independent raw decoder matches published counts and mods",
+    "Independent raw key-state distribution matches",
+    "Independent RNG value including zero matches"
+  ],
+  "bronze": {
+    "source_rows": 381570,
+    "source_bytes": 180194689,
+    "source_sha256": "[REDACTED_IDENTIFIER]",
+    "csv_read_mode": "streaming; bounded to 256 MiB source"
+  },
+  "silver": {
+    "raw_events": 11515904,
+    "successful_replays": 1000,
+    "parquet_files_checked": 123,
+    "parquet_bytes_checked": 312834778,
+    "cursor_events": 11512918
+  },
+  "source_reference_audits": [
+    {
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "source_bytes": 116543,
+      "raw_events": 19950
+    },
+    {
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "source_bytes": 131997,
+      "raw_events": 29854
+    },
+    {
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "source_bytes": 10495,
+      "raw_events": 2423
+    }
+  ],
+  "limitations": [
+    "Silver-only run; no Gold or model evidence audited.",
+    "Light audit omits whole-table cumulative-clock window.",
+    "Counts, keys and checksums cover the selected output scope; independent source decoding covers three files only."
+  ],
+  "run_manifest_locator": "reports/runs/silver1000-283426fc.json",
+  "run_manifest_sha256": "[REDACTED_IDENTIFIER]",
+  "run_identity": {
+    "selection": "first",
+    "size": 1000,
+    "gold_fingerprint": null,
+    "evaluation_fingerprint": null
+  },
+  "filesystem_read_mode": "org.apache.hadoop.fs.LocalFileSystem",
+  "integrity_policy": "Runtime LocalFileSystem CRC verification/writes disabled; independent SHA256 validates published artifacts",
+  "scratch_policy": {
+    "override_requested": true,
+    "internal_free_bytes_before": 12903706624,
+    "internal_free_bytes_after": 12866912256,
+    "internal_reserve_bytes": 3221225472
+  }
+}

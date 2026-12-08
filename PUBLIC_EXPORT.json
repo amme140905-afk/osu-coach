@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "files": 93,
+  "exclusions": [
+    "local coordination",
+    "local config",
+    "environments",
+    "Git",
+    "raw data",
+    "Parquet",
+    "large media"
+  ],
+  "sanitization": [
+    "private paths",
+    "playerName numeric extrema",
+    "JSON hash identifiers (full checksums retained locally)",
+    "notebook outputs",
+    "coauthor trailers"
+  ]
+}

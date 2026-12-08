@@ -1,0 +1,410 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Bronze full index count equals independent streaming CSV count",
+    "Bronze excludes private free-text fields",
+    "Bronze source CSV SHA256 recomputed independently",
+    "Silver raw counts reconcile independently",
+    "Silver successful replay count reconciles",
+    "Silver failures reconcile",
+    "Silver event keys unique",
+    "Silver source identities unique",
+    "Silver frame foreign keys resolve",
+    "Silver raw ordinals contiguous",
+    "Silver raw clock recomputed in original order",
+    "RNG does not advance replay clock",
+    "Special events retain null decoder ordinal",
+    "Cursor count excludes markers and RNG",
+    "Silver persisted physical types correct",
+    "Source SHA256 and bytes match Silver",
+    "Independent raw decoder matches published counts and mods",
+    "Independent raw key-state distribution matches",
+    "Independent RNG value including zero matches",
+    "Source SHA256 and bytes match Silver",
+    "Independent raw decoder matches published counts and mods",
+    "Independent raw key-state distribution matches",
+    "Independent RNG value including zero matches",
+    "Source SHA256 and bytes match Silver",
+    "Independent raw decoder matches published counts and mods",
+    "Independent raw key-state distribution matches",
+    "Independent RNG value including zero matches",
+    "Gold checksums independently verified",
+    "Gold persisted count matches manifest",
+    "Gold example keys unique",
+    "No replay crosses evaluation splits",
+    "Gold split equals persisted pre-window assignment",
+    "Gold replay scope is subset of selected Silver",
+    "Gold sample features and labels reconstructed independently",
+    "Saved model and prediction checksums independently verified",
+    "All three models have full common observation count",
+    "Exactly three expected models published",
+    "Model prediction keys unique",
+    "All model comparison observations identical",
+    "Predictions preserve Gold identities, targets and splits",
+    "Trivial baseline predictions independently recomputed",
+    "Saved linear coefficients independently reproduce bounded prediction sample",
+    "Metric sample/replay denominators verified",
+    "Independent micro mae_x verified",
+    "Independent per-replay macro mae_x verified",
+    "Independent micro mae_y verified",
+    "Independent per-replay macro mae_y verified",
+    "Independent micro euclidean_mean verified",
+    "Independent per-replay macro euclidean_mean verified",
+    "Independent micro rmse_spatial verified",
+    "Independent per-replay macro rmse_spatial verified",
+    "Approximate micro p95 within independently calculated rank bounds",
+    "Approximate macro p95 within independent per-replay rank bounds",
+    "Metric sample/replay denominators verified",
+    "Independent micro mae_x verified",
+    "Independent per-replay macro mae_x verified",
+    "Independent micro mae_y verified",
+    "Independent per-replay macro mae_y verified",
+    "Independent micro euclidean_mean verified",
+    "Independent per-replay macro euclidean_mean verified",
+    "Independent micro rmse_spatial verified",
+    "Independent per-replay macro rmse_spatial verified",
+    "Approximate micro p95 within independently calculated rank bounds",
+    "Approximate macro p95 within independent per-replay rank bounds",
+    "Metric sample/replay denominators verified",
+    "Independent micro mae_x verified",
+    "Independent per-replay macro mae_x verified",
+    "Independent micro mae_y verified",
+    "Independent per-replay macro mae_y verified",
+    "Independent micro euclidean_mean verified",
+    "Independent per-replay macro euclidean_mean verified",
+    "Independent micro rmse_spatial verified",
+    "Independent per-replay macro rmse_spatial verified",
+    "Approximate micro p95 within independently calculated rank bounds",
+    "Approximate macro p95 within independent per-replay rank bounds",
+    "Metric sample/replay denominators verified",
+    "Independent micro mae_x verified",
+    "Independent per-replay macro mae_x verified",
+    "Independent micro mae_y verified",
+    "Independent per-replay macro mae_y verified",
+    "Independent micro euclidean_mean verified",
+    "Independent per-replay macro euclidean_mean verified",
+    "Independent micro rmse_spatial verified",
+    "Independent per-replay macro rmse_spatial verified",
+    "Approximate micro p95 within independently calculated rank bounds",
+    "Approximate macro p95 within independent per-replay rank bounds",
+    "Metric sample/replay denominators verified",
+    "Independent micro mae_x verified",
+    "Independent per-replay macro mae_x verified",
+    "Independent micro mae_y verified",
+    "Independent per-replay macro mae_y verified",
+    "Independent micro euclidean_mean verified",
+    "Independent per-replay macro euclidean_mean verified",
+    "Independent micro rmse_spatial verified",
+    "Independent per-replay macro rmse_spatial verified",
+    "Approximate micro p95 within independently calculated rank bounds",
+    "Approximate macro p95 within independent per-replay rank bounds",
+    "Metric sample/replay denominators verified",
+    "Independent micro mae_x verified",
+    "Independent per-replay macro mae_x verified",
+    "Independent micro mae_y verified",
+    "Independent per-replay macro mae_y verified",
+    "Independent micro euclidean_mean verified",
+    "Independent per-replay macro euclidean_mean verified",
+    "Independent micro rmse_spatial verified",
+    "Independent per-replay macro rmse_spatial verified",
+    "Approximate micro p95 within independently calculated rank bounds",
+    "Approximate macro p95 within independent per-replay rank bounds",
+    "Metric sample/replay denominators verified",
+    "Independent micro mae_x verified",
+    "Independent per-replay macro mae_x verified",
+    "Independent micro mae_y verified",
+    "Independent per-replay macro mae_y verified",
+    "Independent micro euclidean_mean verified",
+    "Independent per-replay macro euclidean_mean verified",
+    "Independent micro rmse_spatial verified",
+    "Independent per-replay macro rmse_spatial verified",
+    "Approximate micro p95 within independently calculated rank bounds",
+    "Approximate macro p95 within independent per-replay rank bounds",
+    "Metric sample/replay denominators verified",
+    "Independent micro mae_x verified",
+    "Independent per-replay macro mae_x verified",
+    "Independent micro mae_y verified",
+    "Independent per-replay macro mae_y verified",
+    "Independent micro euclidean_mean verified",
+    "Independent per-replay macro euclidean_mean verified",
+    "Independent micro rmse_spatial verified",
+    "Independent per-replay macro rmse_spatial verified",
+    "Approximate micro p95 within independently calculated rank bounds",
+    "Approximate macro p95 within independent per-replay rank bounds",
+    "Metric sample/replay denominators verified",
+    "Independent micro mae_x verified",
+    "Independent per-replay macro mae_x verified",
+    "Independent micro mae_y verified",
+    "Independent per-replay macro mae_y verified",
+    "Independent micro euclidean_mean verified",
+    "Independent per-replay macro euclidean_mean verified",
+    "Independent micro rmse_spatial verified",
+    "Independent per-replay macro rmse_spatial verified",
+    "Approximate micro p95 within independently calculated rank bounds",
+    "Approximate macro p95 within independent per-replay rank bounds"
+  ],
+  "bronze": {
+    "source_rows": 381570,
+    "source_bytes": 180194689,
+    "source_sha256": "[REDACTED_IDENTIFIER]",
+    "csv_read_mode": "streaming; bounded to 256 MiB source"
+  },
+  "silver": {
+    "raw_events": 1276801,
+    "cursor_events": 1276501,
+    "successful_replays": 100,
+    "parquet_files_checked": 12,
+    "parquet_bytes_checked": 36363956
+  },
+  "source_reference_audits": [
+    {
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "source_bytes": 116543,
+      "raw_events": 19950
+    },
+    {
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "source_bytes": 114518,
+      "raw_events": 18289
+    },
+    {
+      "source_sha256": "[REDACTED_IDENTIFIER]",
+      "source_bytes": 110881,
+      "raw_events": 22791
+    }
+  ],
+  "gold": {
+    "examples": 100000,
+    "independently_reconstructed_examples": 24,
+    "feature_tolerance_absolute": 1e-08,
+    "artifacts": {
+      "status": "PASS",
+      "files_checked": 5,
+      "bytes_checked": 15687548
+    }
+  },
+  "evaluation": {
+    "artifacts": {
+      "status": "PASS",
+      "files_checked": 15,
+      "bytes_checked": 29849134
+    },
+    "independent_metric_groups": [
+      {
+        "model": "constant_velocity",
+        "split": "test",
+        "n_examples": 15000,
+        "n_replays": 15,
+        "micro": {
+          "n_examples": 15000,
+          "mae_x": 10.588907932126796,
+          "mae_y": 9.657934011761037,
+          "mean_euclidean_error": 15.92359664112753,
+          "spatial_rmse": 27.10858983631415,
+          "p95_euclidean_error": 52.75182876115677
+        },
+        "macro": {
+          "mae_x": 10.588907932126796,
+          "mae_y": 9.657934011761037,
+          "mean_euclidean_error": 15.92359664112753,
+          "spatial_rmse": 25.563978607200692,
+          "p95_euclidean_error": 53.79893261293975
+        }
+      },
+      {
+        "model": "constant_velocity",
+        "split": "train",
+        "n_examples": 72000,
+        "n_replays": 72,
+        "micro": {
+          "n_examples": 72000,
+          "mae_x": 9.340612116940534,
+          "mae_y": 9.006817740739649,
+          "mean_euclidean_error": 14.409325041899146,
+          "spatial_rmse": 23.901505887835164,
+          "p95_euclidean_error": 46.61543237122498
+        },
+        "macro": {
+          "mae_x": 9.340612116940534,
+          "mae_y": 9.00681774073965,
+          "mean_euclidean_error": 14.409325041899146,
+          "spatial_rmse": 22.444634869409462,
+          "p95_euclidean_error": 43.787240800757445
+        }
+      },
+      {
+        "model": "constant_velocity",
+        "split": "validation",
+        "n_examples": 13000,
+        "n_replays": 13,
+        "micro": {
+          "n_examples": 13000,
+          "mae_x": 9.83615177054711,
+          "mae_y": 9.33650076312903,
+          "mean_euclidean_error": 15.060784837970093,
+          "spatial_rmse": 23.614459469678447,
+          "p95_euclidean_error": 47.50903700714418
+        },
+        "macro": {
+          "mae_x": 9.83615177054711,
+          "mae_y": 9.336500763129028,
+          "mean_euclidean_error": 15.060784837970093,
+          "spatial_rmse": 22.510679668921064,
+          "p95_euclidean_error": 46.191817749580196
+        }
+      },
+      {
+        "model": "linear_regression",
+        "split": "test",
+        "n_examples": 15000,
+        "n_replays": 15,
+        "micro": {
+          "n_examples": 15000,
+          "mae_x": 9.932030813335018,
+          "mae_y": 9.098641593553976,
+          "mean_euclidean_error": 14.891854269147366,
+          "spatial_rmse": 22.870902028555758,
+          "p95_euclidean_error": 44.96366883230674
+        },
+        "macro": {
+          "mae_x": 9.932030813335018,
+          "mae_y": 9.098641593553975,
+          "mean_euclidean_error": 14.891854269147364,
+          "spatial_rmse": 21.717674369716647,
+          "p95_euclidean_error": 47.00490184425686
+        }
+      },
+      {
+        "model": "linear_regression",
+        "split": "train",
+        "n_examples": 72000,
+        "n_replays": 72,
+        "micro": {
+          "n_examples": 72000,
+          "mae_x": 8.999234706299642,
+          "mae_y": 8.561577759956478,
+          "mean_euclidean_error": 13.715643162451425,
+          "spatial_rmse": 19.866108919487218,
+          "p95_euclidean_error": 41.02533467990424
+        },
+        "macro": {
+          "mae_x": 8.999234706299642,
+          "mae_y": 8.56157775995648,
+          "mean_euclidean_error": 13.715643162451423,
+          "spatial_rmse": 18.95742652058319,
+          "p95_euclidean_error": 38.478245167615285
+        }
+      },
+      {
+        "model": "linear_regression",
+        "split": "validation",
+        "n_examples": 13000,
+        "n_replays": 13,
+        "micro": {
+          "n_examples": 13000,
+          "mae_x": 9.201036959097014,
+          "mae_y": 8.637096978597919,
+          "mean_euclidean_error": 13.9636840445625,
+          "spatial_rmse": 19.677962068345025,
+          "p95_euclidean_error": 41.35127987192209
+        },
+        "macro": {
+          "mae_x": 9.201036959097014,
+          "mae_y": 8.637096978597919,
+          "mean_euclidean_error": 13.9636840445625,
+          "spatial_rmse": 19.1296011578539,
+          "p95_euclidean_error": 39.48977231313485
+        }
+      },
+      {
+        "model": "persistence",
+        "split": "test",
+        "n_examples": 15000,
+        "n_replays": 15,
+        "micro": {
+          "n_examples": 15000,
+          "mae_x": 17.072618384834506,
+          "mae_y": 15.396625048306403,
+          "mean_euclidean_error": 25.4208141535027,
+          "spatial_rmse": 37.042654290372916,
+          "p95_euclidean_error": 77.95525735706089
+        },
+        "macro": {
+          "mae_x": 17.072618384834506,
+          "mae_y": 15.3966250483064,
+          "mean_euclidean_error": 25.4208141535027,
+          "spatial_rmse": 36.116915637229084,
+          "p95_euclidean_error": 78.34930830131184
+        }
+      },
+      {
+        "model": "persistence",
+        "split": "train",
+        "n_examples": 72000,
+        "n_replays": 72,
+        "micro": {
+          "n_examples": 72000,
+          "mae_x": 16.111379512561072,
+          "mae_y": 15.108077544775371,
+          "mean_euclidean_error": 24.523267917139503,
+          "spatial_rmse": 34.95429218596949,
+          "p95_euclidean_error": 75.02820157847314
+        },
+        "macro": {
+          "mae_x": 16.111379512561072,
+          "mae_y": 15.108077544775373,
+          "mean_euclidean_error": 24.523267917139503,
+          "spatial_rmse": 33.581855485220274,
+          "p95_euclidean_error": 69.91852029965506
+        }
+      },
+      {
+        "model": "persistence",
+        "split": "validation",
+        "n_examples": 13000,
+        "n_replays": 13,
+        "micro": {
+          "n_examples": 13000,
+          "mae_x": 16.979868739979427,
+          "mae_y": 15.298039460714556,
+          "mean_euclidean_error": 25.420201773434037,
+          "spatial_rmse": 34.73880638440391,
+          "p95_euclidean_error": 72.60223430963404
+        },
+        "macro": {
+          "mae_x": 16.979868739979427,
+          "mae_y": 15.298039460714556,
+          "mean_euclidean_error": 25.420201773434034,
+          "spatial_rmse": 33.91229875119551,
+          "p95_euclidean_error": 69.20870039855184
+        }
+      }
+    ],
+    "linear_predictions_recomputed_from_saved_coefficients": 24,
+    "p95_comparison": "Exact nearest-rank reference; Spark approximate value must lie within max(1,ceil(n/10000)) rank envelope.",
+    "max_rows_per_model_split": 450000
+  },
+  "limitations": [
+    "Spark local on one host; checks do not demonstrate a physical cluster.",
+    "Three source files decoded independently; all published Silver counts/keys/clocks checked.",
+    "Features/labels reconstructed for 24 deterministic examples, not every Gold row.",
+    "No claim of player/map-independent generalization or regression superiority.",
+    "Model metrics recomputed from predictions; regressions were not independently refitted."
+  ],
+  "run_manifest_locator": "reports/runs/delivery100-275e3388.json",
+  "run_manifest_sha256": "[REDACTED_IDENTIFIER]",
+  "run_identity": {
+    "selection": "first",
+    "size": 100,
+    "gold_fingerprint": "[REDACTED_IDENTIFIER]",
+    "evaluation_fingerprint": "[REDACTED_IDENTIFIER]"
+  },
+  "filesystem_read_mode": "org.apache.hadoop.fs.LocalFileSystem",
+  "integrity_policy": "Runtime LocalFileSystem CRC verification/writes disabled; independent SHA256 validates published artifacts",
+  "scratch_policy": {
+    "override_requested": true,
+    "internal_free_bytes_before": 9522724864,
+    "internal_free_bytes_after": 9270407168,
+    "internal_reserve_bytes": 3221225472
+  }
+}

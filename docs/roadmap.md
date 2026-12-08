@@ -2,16 +2,19 @@
 
 Actualización: 7 de diciembre de 2026. Entrega académica: 8 de diciembre de 2026.
 
-## v0.1 — Data Engine implementado; cierre de entrega en curso
+## v0.1 — Data Engine implementado y validado en subconjuntos
 
 - Spark local, OSR con raw/especiales/relojes, Parquet y esquemas versionados operativos.
 - Bronze del índice completo; recorridos completos 24/100 con Gold, baselines,
   regresiones Spark ML, evaluación y figuras; Silver 1,000 confirmado. No full corpus.
-- Integridad/causalidad/métricas auditadas:135 checks24 y141 checks100;50 pruebas unitarias.
+- Integridad/causalidad/métricas auditadas:135 checks de 24 y141 checks de 100;50 pruebas unitarias.
 - Incremental, reutilización y recuperación verificados con integración sintética.
-- Pendientes: matriz exploratoria 9 casos (24/100/1,000×1/2/4, una repetición),
-  ejecución final del notebook, actualización de evidencia y publicación de entrega,
-  video de 600 s. [Plan detallado](implementation-plan.md).
+- Benchmarks 9/9 PASS con auditoría de450 Parquet;una repetición por celda,
+  caché probablemente caliente y destino local declarado. [Resultados](benchmarks/README.md).
+- Notebook 02 offline PASS 8 celdas/0 errores/11 PNG; código inicial 94 archivos y CI PASS.
+- Recuperación E2E 100 local completada 60.058 s y auditada 141 checks PASS.
+- Código, informe, benchmarks y notebooks completos; video a cargo del autor.
+  [Plan detallado](implementation-plan.md).
 
 La rúbrica exige ingesta, procesamiento, almacenamiento, análisis/modelo y visualización,
 además de informe, repo y video; no fija volumen mínimo. Spark opera en una máquina,
@@ -43,3 +46,11 @@ contratos versionados con módulos desacoplados. No crear embeddings, redes, per
 servicios o interfaces vacías anticipadamente. Los ADR previos aEtapa 2 registran
 historia; el estado vigente está en [arquitectura](architecture.md),
 [contratos](data_contracts.md) y [decisiones](decisions.md).
+
+Auditoría adicional: Silver 1,000 pasó 26 checks independientes
+([evidencia](validation/stage2_1000_audit.json)); no incluye Gold/modelos porque
+no se generaron para ese alcance. La integración reforzada pasó en 15.111 s.
+
+Notebooks verificados: 01 Spark, 5 celdas/0 errores/11 PNG; 02 offline, 8 celdas/0 errores/11 PNG.
+Evidencia: [notebook_execution.json](../results/notebook_execution.json).
+El video de exposición lo graba el autor del proyecto y queda fuera de esta entrega de software.

@@ -1,0 +1,306 @@
+{
+  "status": "PASS",
+  "schema_version": "benchmark_audit_v1",
+  "benchmark_locator": "silver-8611fb3e2f.json",
+  "benchmark_json_sha256": "[REDACTED_IDENTIFIER]",
+  "suite_id": "silver-8611fb3e2f",
+  "cells_expected": 9,
+  "cells_verified": 9,
+  "sizes": [
+    24,
+    100,
+    1000
+  ],
+  "threads": [
+    1,
+    2,
+    4
+  ],
+  "repetitions": 1,
+  "cells": [
+    {
+      "size": 24,
+      "threads": 1,
+      "repetition": 0,
+      "status": "PASS",
+      "files_attempted": 24,
+      "files_reused": 0,
+      "files_failed": 0,
+      "raw_events": 299768,
+      "cursor_events": 299696,
+      "input_bytes": 1656877,
+      "parquet_files": 2,
+      "parquet_bytes": 7093029,
+      "elapsed_seconds": 7.974227540999891,
+      "replays_per_second": 3.009695908049124,
+      "frames_per_second": 37592.10512350291,
+      "peak_process_tree_rss_bytes": 915935232,
+      "minimum_trial_filesystem_free_bytes": 12822413312
+    },
+    {
+      "size": 100,
+      "threads": 1,
+      "repetition": 0,
+      "status": "PASS",
+      "files_attempted": 100,
+      "files_reused": 0,
+      "files_failed": 0,
+      "raw_events": 1276801,
+      "cursor_events": 1276501,
+      "input_bytes": 7074625,
+      "parquet_files": 8,
+      "parquet_bytes": 29658899,
+      "elapsed_seconds": 17.28397440200024,
+      "replays_per_second": 5.785706323912815,
+      "frames_per_second": 73871.95620078206,
+      "peak_process_tree_rss_bytes": 1038508032,
+      "minimum_trial_filesystem_free_bytes": 12783759360
+    },
+    {
+      "size": 1000,
+      "threads": 1,
+      "repetition": 0,
+      "status": "PASS",
+      "files_attempted": 1000,
+      "files_reused": 0,
+      "files_failed": 0,
+      "raw_events": 11515904,
+      "cursor_events": 11512918,
+      "input_bytes": 61703929,
+      "parquet_files": 80,
+      "parquet_bytes": 258571340,
+      "elapsed_seconds": 169.25478747500028,
+      "replays_per_second": 5.90825237453153,
+      "frames_per_second": 68038.86715287715,
+      "peak_process_tree_rss_bytes": 1338658816,
+      "minimum_trial_filesystem_free_bytes": 12479598592
+    },
+    {
+      "size": 24,
+      "threads": 2,
+      "repetition": 0,
+      "status": "PASS",
+      "files_attempted": 24,
+      "files_reused": 0,
+      "files_failed": 0,
+      "raw_events": 299768,
+      "cursor_events": 299696,
+      "input_bytes": 1656877,
+      "parquet_files": 3,
+      "parquet_bytes": 8380525,
+      "elapsed_seconds": 4.166287348999958,
+      "replays_per_second": 5.760524416483363,
+      "frames_per_second": 71950.87013668269,
+      "peak_process_tree_rss_bytes": 1386573824,
+      "minimum_trial_filesystem_free_bytes": 12456620032
+    },
+    {
+      "size": 100,
+      "threads": 2,
+      "repetition": 0,
+      "status": "PASS",
+      "files_attempted": 100,
+      "files_reused": 0,
+      "files_failed": 0,
+      "raw_events": 1276801,
+      "cursor_events": 1276501,
+      "input_bytes": 7074625,
+      "parquet_files": 12,
+      "parquet_bytes": 36363956,
+      "elapsed_seconds": 15.258248929999809,
+      "replays_per_second": 6.553831993354512,
+      "frames_per_second": 83679.39242947035,
+      "peak_process_tree_rss_bytes": 1432743936,
+      "minimum_trial_filesystem_free_bytes": 12410724352
+    },
+    {
+      "size": 1000,
+      "threads": 2,
+      "repetition": 0,
+      "status": "PASS",
+      "files_attempted": 1000,
+      "files_reused": 0,
+      "files_failed": 0,
+      "raw_events": 11515904,
+      "cursor_events": 11512918,
+      "input_bytes": 61703929,
+      "parquet_files": 120,
+      "parquet_bytes": 311310594,
+      "elapsed_seconds": 139.97111369699996,
+      "replays_per_second": 7.144331237977664,
+      "frames_per_second": 82273.43268075192,
+      "peak_process_tree_rss_bytes": 1737142272,
+      "minimum_trial_filesystem_free_bytes": 12045459456
+    },
+    {
+      "size": 24,
+      "threads": 4,
+      "repetition": 0,
+      "status": "PASS",
+      "files_attempted": 24,
+      "files_reused": 0,
+      "files_failed": 0,
+      "raw_events": 299768,
+      "cursor_events": 299696,
+      "input_bytes": 1656877,
+      "parquet_files": 5,
+      "parquet_bytes": 8570950,
+      "elapsed_seconds": 3.652363651000087,
+      "replays_per_second": 6.5710871899155885,
+      "frames_per_second": 82075.06936444233,
+      "peak_process_tree_rss_bytes": 1901080576,
+      "minimum_trial_filesystem_free_bytes": 12043018240
+    },
+    {
+      "size": 100,
+      "threads": 4,
+      "repetition": 0,
+      "status": "PASS",
+      "files_attempted": 100,
+      "files_reused": 0,
+      "files_failed": 0,
+      "raw_events": 1276801,
+      "cursor_events": 1276501,
+      "input_bytes": 7074625,
+      "parquet_files": 20,
+      "parquet_bytes": 37314860,
+      "elapsed_seconds": 17.463695428999927,
+      "replays_per_second": 5.726164912034691,
+      "frames_per_second": 73111.73085850806,
+      "peak_process_tree_rss_bytes": 1950085120,
+      "minimum_trial_filesystem_free_bytes": 12001603584
+    },
+    {
+      "size": 1000,
+      "threads": 4,
+      "repetition": 0,
+      "status": "PASS",
+      "files_attempted": 1000,
+      "files_reused": 0,
+      "files_failed": 0,
+      "raw_events": 11515904,
+      "cursor_events": 11512918,
+      "input_bytes": 61703929,
+      "parquet_files": 200,
+      "parquet_bytes": 318418421,
+      "elapsed_seconds": 97.35816762700006,
+      "replays_per_second": 10.271351899629147,
+      "frames_per_second": 118283.9024263469,
+      "peak_process_tree_rss_bytes": 2233954304,
+      "minimum_trial_filesystem_free_bytes": 11456180224
+    }
+  ],
+  "speedups": [
+    {
+      "size": 24,
+      "threads": 1,
+      "repetition": 0,
+      "observed_speedup_vs_min_threads_rep0": 1.0,
+      "observed_parallel_efficiency": 1.0
+    },
+    {
+      "size": 24,
+      "threads": 2,
+      "repetition": 0,
+      "observed_speedup_vs_min_threads_rep0": 1.9139888521884982,
+      "observed_parallel_efficiency": 0.9569944260942491
+    },
+    {
+      "size": 24,
+      "threads": 4,
+      "repetition": 0,
+      "observed_speedup_vs_min_threads_rep0": 2.1833060185056863,
+      "observed_parallel_efficiency": 0.5458265046264216
+    },
+    {
+      "size": 100,
+      "threads": 1,
+      "repetition": 0,
+      "observed_speedup_vs_min_threads_rep0": 1.0,
+      "observed_parallel_efficiency": 1.0
+    },
+    {
+      "size": 100,
+      "threads": 2,
+      "repetition": 0,
+      "observed_speedup_vs_min_threads_rep0": 1.132762644081496,
+      "observed_parallel_efficiency": 0.566381322040748
+    },
+    {
+      "size": 100,
+      "threads": 4,
+      "repetition": 0,
+      "observed_speedup_vs_min_threads_rep0": 0.9897088776123956,
+      "observed_parallel_efficiency": 0.2474272194030989
+    },
+    {
+      "size": 1000,
+      "threads": 1,
+      "repetition": 0,
+      "observed_speedup_vs_min_threads_rep0": 1.0,
+      "observed_parallel_efficiency": 1.0
+    },
+    {
+      "size": 1000,
+      "threads": 2,
+      "repetition": 0,
+      "observed_speedup_vs_min_threads_rep0": 1.209212265334915,
+      "observed_parallel_efficiency": 0.6046061326674576
+    },
+    {
+      "size": 1000,
+      "threads": 4,
+      "repetition": 0,
+      "observed_speedup_vs_min_threads_rep0": 1.7384754828526718,
+      "observed_parallel_efficiency": 0.43461887071316796
+    }
+  ],
+  "same_recorded_source_identities_across_parallelism": true,
+  "same_logical_summaries_across_parallelism": true,
+  "nested_source_prefixes_verified": true,
+  "physical_checksum_audit": {
+    "enabled": true,
+    "algorithm": "SHA256 of Parquet bytes",
+    "files_verified": 450,
+    "bytes_verified": 1015682574,
+    "byte_budget": 2147483648
+  },
+  "selection_fingerprints": {
+    "24": "[REDACTED_IDENTIFIER]",
+    "100": "[REDACTED_IDENTIFIER]",
+    "1000": "[REDACTED_IDENTIFIER]"
+  },
+  "logical_summaries": {
+    "24": {
+      "dt_sum": 4052113,
+      "frames": 299768,
+      "replays": 24,
+      "row_hash_sum": "-595709789702906785146"
+    },
+    "100": {
+      "dt_sum": 17723157,
+      "frames": 1276801,
+      "replays": 100,
+      "row_hash_sum": "-11732134833561509362936"
+    },
+    "1000": {
+      "dt_sum": 161163132,
+      "frames": 11515904,
+      "replays": 1000,
+      "row_hash_sum": "-44089863715841501908617"
+    }
+  },
+  "limitations": [
+    "One repetition per cell: descriptive times/speedups, no variance or confidence intervals.",
+    "Source OS cache is uncontrolled and likely warm; trial order/JIT may influence results.",
+    "Local Spark only; threads and output partitions vary together, not a physical cluster scalability claim.",
+    "This matrix writes outputs and Spark scratch to internal storage; production layers were external. Timing is not a benchmark of the external production device.",
+    "Peak process-tree RSS sums processes, can double-count shared pages, samples every 0.5 seconds and includes logical comparison after the timed Silver stage.",
+    "minimum_external_free_bytes in source JSON actually measures the trial filesystem (internal here), not external-drive free space.",
+    "input_bytes are unique successful source bytes; they do not represent all physical I/O. Source bytes are also read for verification.",
+    "Input sameness uses recorded SHA256 source identities; original OSR files are not rehashed by this metadata audit.",
+    "xxhash64 decimal sums cover eight selected frame fields. Equality is a partial noncryptographic consistency check, not SHA256 and not a proof that every logical field is identical.",
+    "Physical SHA256 validates each published artifact independently; different partitioning/compression may legitimately change Parquet sizes and bytes.",
+    "dt_sum includes raw RNG sentinel deltas and is only a consistency statistic, not replay duration."
+  ]
+}

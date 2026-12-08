@@ -2,7 +2,9 @@
 
 Actualización: 2026-12-07. Etapa 2 autorizada; E2E 24/100 y Silver 1,000 ejecutados.
 Auditorías 24/100 PASS (135/141 checks);50 unitarios PASS. Sin Gold/modelos de 1,000.
-Pendientes benchmarks, notebook final, video y publicación final del código.
+Benchmarks 9/9 PASS; notebook 02 offline8 celdas/0 errores/11 PNG; código inicial
+94 archivos publicado y CI inicial PASS. Recuperación E2E 100 local completada 60.058 s y auditada 141 checks PASS.
+Notebooks 01/02 PASS. El video de exposición lo graba el autor y no forma parte del paquete de software.
 No se ha procesado el corpus completo.
 
 | ADR | Estado actual | Decisión |
@@ -17,7 +19,7 @@ No se ha procesado el corpus completo.
 Los ADR previos conservan su estado histórico; este registro y 0007 describen el
 estado actual. No convertir un resultado de muestra en validación del corpus.
 
-| [0008](decisions/0008-storage-workaround.md) | Runtime corregido; auditoría 100 PASS; bench pendientes | LocalFileSystem sin sidecars CRC, SHA-256 y scratch opcional |
+| [0008](decisions/0008-storage-workaround.md) | Runtime corregido; auditoría100 y9bench PASS; I/O externo persiste | LocalFileSystem sin sidecars CRC, SHA-256 y scratch opcional |
 
 ## Resoluciones basadas en evidencia
 
@@ -40,8 +42,8 @@ estado actual. No convertir un resultado de muestra en validación del corpus.
 | Trabajo | Evidencia necesaria |
 | --- | --- |
 | Integridad del alcance medido | PASS24/100 y recuperación sintética; no extrapolar a corpus |
-| 100 y1,000 | E2E100 y Silver 1,000 ejecutados; sin Gold/modelos de 1,000 |
-| Benchmarks | Tamaños y paralelismo con entradas fijas, tiempos, bytes y equivalencia lógica |
+| 100 y1,000 | E2E 100 y Silver 1,000 ejecutados; sin Gold/modelos de 1,000 |
+| Benchmarks | 9/9 PASS,450 Parquet auditados;una repetición y límites de caché/RSS declarados |
 | Escala mayor | Tiempo/disco medidos compatibles con la entrega; no obligación de full |
 | Publicación | Informe/figuras agregadas, reproducción y revisión de privacidad/alcance |
 
@@ -49,5 +51,14 @@ Ver [contratos](data_contracts.md), [arquitectura](architecture.md),
 [informe técnico](technical_report.md) y [plan](implementation-plan.md).
 
 Repositorio público creado: [amme140905-afk/osu-coach](https://github.com/amme140905-afk/osu-coach).
-El código y la evidencia finales se preparan para publicación; existencia del repo
-no equivale a entrega completa del código o video.
+Código inicial publicado (94 archivos) y CI inicial PASS; las actualizaciones finales
+continúan. La recuperación local tiene [auditoría final 141 PASS](validation/delivery100_audit.json);
+Notebook 01 Spark verificado; video de exposición a cargo del autor del proyecto.
+
+Benchmark: [método y resultados](benchmarks/README.md).9 casosPASS no convierten
+la extrapolación full en compromiso:10.3–17.9 h y ~111 GiB son órdenes de magnitud
+sesgados por primer N. Producción externa y benchmark interno tienen I/O distinto.
+
+Notebooks verificados: 01 Spark, 5 celdas/0 errores/11 PNG; 02 offline, 8 celdas/0 errores/11 PNG.
+Evidencia: [notebook_execution.json](../results/notebook_execution.json).
+El video de exposición lo graba el autor del proyecto y queda fuera de esta entrega de software.

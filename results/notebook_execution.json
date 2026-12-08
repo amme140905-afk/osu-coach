@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "notebook": "01_data_engine_results.ipynb",
+  "executed_artifact": "01_data_engine_results.executed.ipynb",
+  "code_cells": 5,
+  "errors": 0,
+  "png_outputs": 11,
+  "mode": "Spark local, no retraining in notebook",
+  "evaluation_scope_replays": 100,
+  "source": "Audited delivery100 local recovery; Silver reused, no new corpus coverage"
+}

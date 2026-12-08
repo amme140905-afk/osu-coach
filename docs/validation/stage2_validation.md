@@ -2,11 +2,32 @@
 
 Fecha de ejecución: 7 de diciembre de 2026, America/Mexico_City.
 **PASS de los recorridos de 24 y 100 replays auditados y de recuperación sintética**.
-Este informe no acredita procesamiento del corpus completo ni benchmarks aún.
+Este informe no acredita procesamiento del corpus completo. La matriz de
+benchmarks se audita separadamente en [benchmark_validation.md](benchmark_validation.md).
 
 Resumen final de esta revisión: 50 unitarias PASS, integración reforzada PASS,
 auditorías independientes 24/100/1,000 PASS. Solo los recorridos de 24 y 100
 incluyen Gold/modelos; el alcance de 1,000 termina en Silver.
+
+## Entrega final con artefactos locales
+
+La validación final repetible corresponde a
+[delivery100_audit.json](delivery100_audit.json): **141 checks PASS**, sobre el
+run `delivery100-275e3388.json`, íntegramente en almacenamiento interno.
+Conserva la misma selección first100 y los mismos 100,000 ejemplos/300,000
+predicciones. Silver: 100 replays, 1,276,801 raw y 1,276,501 cursor; doce Parquet,
+36,363,956 bytes. Esta vez las referencias físicas contienen exactamente 100
+unidades, frente a los 112 almacenados en batches históricos de la ejecución
+externa previa. No representa cobertura nueva: reutilizó 100/100 unidades Silver
+y produjo cero frames nuevos durante ese run de entrega.
+
+Se verificaron también cinco artefactos Gold/15,687,548 bytes y quince artefactos
+modelo-predicciones/29,849,134 bytes. Los 24 ejemplos reconstruidos, 24 productos
+escalares de coeficientes y nueve grupos de métricas pasaron de nuevo. Espacio
+interno libre: 9,522,724,864 bytes antes y 9,270,407,168 después, manteniendo
+reserva de 3 GiB. Los artefactos finales no requieren lecturas del NTFS externo.
+Los controles externos anteriores permanecen como historial, no como dependencia
+de la entrega final.
 
 ## Evidencia ejecutada
 
@@ -106,7 +127,9 @@ bit a bit entre cuantiles definidos mediante algoritmos diferentes.
 La integración usa cuatro fuentes sintéticas bajo un directorio temporal propio;
 la ejecución reforzada utilizó almacenamiento interno y reserva 3 GiB.
 Elimina únicamente sus fixtures y salidas al terminar.
-Mantiene el lock global del proyecto. No altera fuentes reales ni salidas reales.
+Mantiene el lock del perfil de configuración del proyecto. No altera fuentes
+reales ni salidas reales. Perfiles con directorios control distintos tienen locks
+distintos; el Lead serializó además los jobs entre perfiles para evitar concurrencia.
 
 1. A de un archivo confirma una unidad; A+B confirma solo B y reutiliza A,
    incluso con lote configurado de 25 unidades y lote previo incompleto.
@@ -194,8 +217,9 @@ Estos intentos operativos no se cuentan como benchmarks ni ejecuciones aceptadas
 Spark emitió advertencias de biblioteca Hadoop nativa ausente y ResourceWarnings
 de sockets Python al recoger pequeños metadatos; las suites finalizaron con exit 0.
 Las comprobaciones no demuestran un clúster físico: se utilizó Spark local.
-La auditoría Silver de 1,000 pasó con las limitaciones expuestas; los benchmarks
-requieren su matriz y evidencia separadas.
+La auditoría Silver de 1,000 pasó con las limitaciones expuestas. La matriz
+24/100/1,000 ×1/2/4 hilos también pasó sus controles independientes; consultar
+el informe de benchmarks separado para tiempos y límites de interpretación.
 
 ## Actualización: auditoría de 100 replays
 

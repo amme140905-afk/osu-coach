@@ -4,7 +4,7 @@ Fecha: 2026-12-07. StructType y Parquet están implementados en
 `src/osu_coach/contracts/schemas.py` y `src/osu_coach/features/engine.py`.
 Las ejecuciones completas de 24/100 materializaron Bronze/Silver/Gold/modelos;
 Silver de 1,000 se ejecutó sin Gold/modelos. Auditorías independientes24/100
-PASS (135/141 checks),50 unitarios PASS; benchmarks pendientes. Los hechos de fuente
+PASS (135/141 checks),50 unitarios PASS; benchmarks9/9 PASS; recuperación E2E 100 local final en curso. Los hechos de fuente
 provienen de [inventario independiente](validation/independent_inventory.json),
 [muestra](data/decoded_sample.json) y [extremos](validation/extrema_audit.json).
 
@@ -177,7 +177,7 @@ prueba de compatibilidad. No mezclar versiones incompatibles en snapshot publica
 StructType, Parquet y recorridos 24/100 están ejecutados. La validación independiente
 contrastó raw, integridad, Gold, splits y predicciones:135 checks en 24 y141 en 100 PASS.
 Recuperación e incremental pasaron integración sintética. Silver de 1,000 no implica
-Gold/modelos de ese alcance. Benchmarks comparativos pendientes.
+Gold/modelos de ese alcance. Benchmarks comparativos9/9 PASS;ver [método](benchmarks/README.md).
 No se considera validado todo el corpus por éxito de una muestra.
 
 ## Control implementado y diferencias frente al diseño inicial
@@ -216,3 +216,14 @@ cero ni contadores implementados. Replays efectivos no equivalen a archivos fís
 si hay aliases. Gold separa cursor_candidates/exclusiones/eligible_before_cap/cap,
 labels exactos/interpolados y selected_examples. La identidad de experimento no
 altera Silver canónico.
+
+## Contrato de evidencia de benchmark
+
+[results.json](benchmarks/results.json) conserva tamaño, hilos/particiones, tiempo
+Silver, archivos fallidos/correctos, bytes fuente/Parquet, eventos, throughput, RSS
+sumado y resumen lógico por celda. Nueve casos, una repetición. Snapshotlocators e
+identificadores completos permanecen locales; el JSON publicado es agregado.
+La clave histórica minimum_external_free_bytes mide el filesystem del ensayo
+(interno), no el disco externo. La auditoría lo etiqueta
+minimum_trial_filesystem_free_bytes. RSS incluye comparación lógica, el cronómetro
+no; no asumir ventanas de medición idénticas ni memoria física única.

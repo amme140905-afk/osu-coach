@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0.0",
+  "scope_note": "Índice completo; telemetría Silver de 1000 replays; experimento Gold/modelos de 100 replays. No corpus completo decodificado.",
+  "metrics_method": "Métricas observadas en Spark MLlib, ejecución local final; P95 aproximado percentile_approx accuracy=10000.",
+  "corpus": {
+    "index_rows": 381570,
+    "osr_files": 381650,
+    "beatmap_files": 58058,
+    "index_bytes": 180194689,
+    "osr_bytes": 23250796181
+  },
+  "environment": {
+    "spark_version": "3.5.7",
+    "mode": "local",
+    "threads": 2,
+    "cluster_physical": false
+  },
+  "e2e100": {
+    "silver": {
+      "cursor_frames_effective": 1276501,
+      "elapsed_seconds": 0.045420273000218,
+      "files_attempted": 0,
+      "files_failed": 0,
+      "files_reused": 100,
+      "files_selected": 100,
+      "files_succeeded": 100,
+      "frames_effective": 1276801,
+      "frames_new": 0,
+      "frames_per_second_new": 0.0,
+      "osr_bytes_processed": 0,
+      "output_parquet_bytes": 36363956,
+      "replays_effective": 100,
+      "replays_per_second_new": 0.0,
+      "source_verification_bytes": 7074625,
+      "stored_source_units_in_referenced_batches": 100
+    },
+    "gold_examples": 100000,
+    "split_counts": {
+      "test": 15000,
+      "train": 72000,
+      "validation": 13000
+    },
+    "ml_config": {
+      "horizon_ms": 32,
+      "history_ms": 100,
+      "max_gap_ms": 100,
+      "label_gap_ms": 50,
+      "max_examples_per_replay": 1000
+    },
+    "coverage": {
+      "cursor_candidates": 1276501,
+      "eligible_before_cap": 1264628,
+      "exact_labels_before_cap": 133633,
+      "excluded_cap": 1164628,
+      "excluded_gap": 59,
+      "excluded_history": 4034,
+      "excluded_nonfinite": 0,
+      "excluded_nonpositive_dt": 2012,
+      "excluded_special": 300,
+      "excluded_target": 5768,
+      "interpolated_labels_before_cap": 1130995,
+      "raw_events": 1276801,
+      "replays": 100,
+      "selected_exact_labels": 9899,
+      "selected_examples": 100000,
+      "selected_fraction_of_cursor_candidates": 0.07833914740372315,
+      "selected_interpolated_labels": 90101
+    },
+    "elapsed_seconds": 60.05823653300013
+  },
+  "silver1000": {
+    "metrics": {
+      "files_selected": 1000,
+      "files_succeeded": 1000,
+      "files_failed": 0,
+      "files_attempted": 888,
+      "files_reused": 112,
+      "frames_effective": 11515904,
+      "cursor_frames_effective": 11512918,
+      "source_verification_bytes": 61703929,
+      "output_parquet_bytes": 312834778
+    },
+    "scope": "Solo Bronze/Silver; modelos entrenados con alcance de 100 replays"
+  },
+  "models_test": [
+    {
+      "model": "constant_velocity",
+      "examples": 15000,
+      "replays": 15,
+      "mae_x": 10.588907932126785,
+      "mae_y": 9.657934011761043,
+      "euclidean_mean": 15.923596641127537,
+      "rmse_spatial": 27.108589836314128,
+      "p95_euclidean": 52.73637721700053,
+      "macro_euclidean_mean": 15.923596641127537,
+      "macro_rmse_spatial": 25.56397860720069
+    },
+    {
+      "model": "linear_regression",
+      "examples": 15000,
+      "replays": 15,
+      "mae_x": 9.932030813335011,
+      "mae_y": 9.098641593553944,
+      "euclidean_mean": 14.891854269147343,
+      "rmse_spatial": 22.87090202855577,
+      "p95_euclidean": 44.91750686146507,
+      "macro_euclidean_mean": 14.891854269147366,
+      "macro_rmse_spatial": 21.717674369716647
+    },
+    {
+      "model": "persistence",
+      "examples": 15000,
+      "replays": 15,
+      "mae_x": 17.072618384834474,
+      "mae_y": 15.396625048306417,
+      "euclidean_mean": 25.420814153502747,
+      "rmse_spatial": 37.042654290372944,
+      "p95_euclidean": 77.91967617727236,
+      "macro_euclidean_mean": 25.4208141535027,
+      "macro_rmse_spatial": 36.116915637229084
+    }
+  ],
+  "validation": {
+    "audits": [
+      {
+        "scope": "24 E2E",
+        "status": "PASS",
+        "checks_listed": 135
+      },
+      {
+        "scope": "100 E2E",
+        "status": "PASS",
+        "checks_listed": 141
+      },
+      {
+        "scope": "1000 Bronze/Silver",
+        "status": "PASS",
+        "checks_listed": 26
+      },
+      {
+        "scope": "100 E2E local final",
+        "status": "PASS",
+        "checks_listed": 141
+      }
+    ],
+    "unit_tests": 50,
+    "unit_tests_status": "PASS",
+    "unit_test_count_source": "Ejecución confirmada por coordinación técnica",
+    "integration_status": "PASS",
+    "integration_scenarios": 7,
+    "final_local100_audit": {
+      "status": "PASS",
+      "checks_listed": 141,
+      "scope": "Réplica local final E2E de 100 replays"
+    }
+  },
+  "figures": {
+    "models": "figures/models.png",
+    "corpus_coverage": "figures/corpus_coverage.png",
+    "silver_volume": "figures/silver_volume.png",
+    "raw_intervals": "figures/raw_intervals.png",
+    "intervals": "figures/intervals.png",
+    "speed": "figures/speed.png",
+    "displacement": "figures/displacement.png",
+    "quality": "figures/quality.png",
+    "trajectory": "figures/trajectory.png",
+    "volume": "figures/volume.png",
+    "benchmarks": "figures/benchmarks.png"
+  },
+  "limitations": [
+    "Selección por posición del índice: no aleatoria ni representativa del corpus.",
+    "Split por replay: no garantiza jugadores o mapas desconocidos.",
+    "No se leen rutas del disco externo en este notebook.",
+    "Parquet referenciado puede incluir fuentes adicionales compartidas.",
+    "No se redistribuyen fuentes ni se incluyen identificadores, hashes o rutas privadas.",
+    "Las diez figuras describen Gold/modelos de 100 replays; Silver1000 y benchmarks son alcances separados."
+  ],
+  "benchmarks": {
+    "repetitions": 1,
+    "runs": [
+      {
+        "size": 24,
+        "threads": 1,
+        "elapsed_seconds": 7.974227540999891,
+        "frames": 299768,
+        "input_bytes": 1656877,
+        "parquet_bytes": 7093029,
+        "replays_per_second": 3.009695908049124,
+        "frames_per_second": 37592.10512350291,
+        "files_succeeded": 24,
+        "files_failed": 0,
+        "peak_process_tree_rss_bytes": 915935232
+      },
+      {
+        "size": 100,
+        "threads": 1,
+        "elapsed_seconds": 17.28397440200024,
+        "frames": 1276801,
+        "input_bytes": 7074625,
+        "parquet_bytes": 29658899,
+        "replays_per_second": 5.785706323912815,
+        "frames_per_second": 73871.95620078206,
+        "files_succeeded": 100,
+        "files_failed": 0,
+        "peak_process_tree_rss_bytes": 1038508032
+      },
+      {
+        "size": 1000,
+        "threads": 1,
+        "elapsed_seconds": 169.25478747500028,
+        "frames": 11515904,
+        "input_bytes": 61703929,
+        "parquet_bytes": 258571340,
+        "replays_per_second": 5.90825237453153,
+        "frames_per_second": 68038.86715287715,
+        "files_succeeded": 1000,
+        "files_failed": 0,
+        "peak_process_tree_rss_bytes": 1338658816
+      },
+      {
+        "size": 24,
+        "threads": 2,
+        "elapsed_seconds": 4.166287348999958,
+        "frames": 299768,
+        "input_bytes": 1656877,
+        "parquet_bytes": 8380525,
+        "replays_per_second": 5.760524416483363,
+        "frames_per_second": 71950.87013668269,
+        "files_succeeded": 24,
+        "files_failed": 0,
+        "peak_process_tree_rss_bytes": 1386573824
+      },
+      {
+        "size": 100,
+        "threads": 2,
+        "elapsed_seconds": 15.258248929999809,
+        "frames": 1276801,
+        "input_bytes": 7074625,
+        "parquet_bytes": 36363956,
+        "replays_per_second": 6.553831993354512,
+        "frames_per_second": 83679.39242947035,
+        "files_succeeded": 100,
+        "files_failed": 0,
+        "peak_process_tree_rss_bytes": 1432743936
+      },
+      {
+        "size": 1000,
+        "threads": 2,
+        "elapsed_seconds": 139.97111369699996,
+        "frames": 11515904,
+        "input_bytes": 61703929,
+        "parquet_bytes": 311310594,
+        "replays_per_second": 7.144331237977664,
+        "frames_per_second": 82273.43268075192,
+        "files_succeeded": 1000,
+        "files_failed": 0,
+        "peak_process_tree_rss_bytes": 1737142272
+      },
+      {
+        "size": 24,
+        "threads": 4,
+        "elapsed_seconds": 3.652363651000087,
+        "frames": 299768,
+        "input_bytes": 1656877,
+        "parquet_bytes": 8570950,
+        "replays_per_second": 6.5710871899155885,
+        "frames_per_second": 82075.06936444233,
+        "files_succeeded": 24,
+        "files_failed": 0,
+        "peak_process_tree_rss_bytes": 1901080576
+      },
+      {
+        "size": 100,
+        "threads": 4,
+        "elapsed_seconds": 17.463695428999927,
+        "frames": 1276801,
+        "input_bytes": 7074625,
+        "parquet_bytes": 37314860,
+        "replays_per_second": 5.726164912034691,
+        "frames_per_second": 73111.73085850806,
+        "files_succeeded": 100,
+        "files_failed": 0,
+        "peak_process_tree_rss_bytes": 1950085120
+      },
+      {
+        "size": 1000,
+        "threads": 4,
+        "elapsed_seconds": 97.35816762700006,
+        "frames": 11515904,
+        "input_bytes": 61703929,
+        "parquet_bytes": 318418421,
+        "replays_per_second": 10.271351899629147,
+        "frames_per_second": 118283.9024263469,
+        "files_succeeded": 1000,
+        "files_failed": 0,
+        "peak_process_tree_rss_bytes": 2233954304
+      }
+    ],
+    "method": "9 celdas: 24/100/1000 × local[1]/[2]/[4], commits nuevos, caché OS caliente, 1 repetición. No estimación de varianza."
+  }
+}

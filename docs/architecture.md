@@ -3,7 +3,9 @@
 Estado al 2026-12-07: recorridos completos de 24 y100 replays ejecutados con
 Spark local, Parquet, Gold, modelos y figuras; Silver de 1,000 ejecutado sin Gold/modelos.
 Auditorías independientes:135 checks de 24 y141 checks de 100 PASS;50 pruebas unitarias
-PASS. Matriz de benchmarks y ejecución final del notebook pendientes. La entrega
+PASS. Matriz de benchmarks9/9 PASS y notebook 02 offline ejecutado8 celdas/0 errores/11 PNG.
+La recuperación E2E 100 local final completó 60.058 s y auditoría 141 checks PASS.
+Notebook 01 Spark completó 5 celdas, 0 errores y 11 PNG: PASS. La entrega
 es el 2026-12-08. No se ha procesado el corpus completo.
 
 ## Flujo y alcance
@@ -113,16 +115,40 @@ están ejecutados. La auditoría independiente de 100 pasó 141 checks sobre dat
 Gold/splits/predicciones; recuperación e incremental pasaron integración sintética.
 Los50 unitarios PASS incluyen configuración y protección de scratch.
 
-La siguiente puerta es medir24/100/1,000×local[1]/[2]/[4] con una repetición por
-caso, entradas fijas y equivalencia lógica, sin jobs competidores. Por bloqueo NTFS,
-el benchmark usa destino temporal local acotado y declarado; producción queda
-externa. Runtime mantiene LocalFileSystem sin sidecars CRC y SHA-256 explícitos;
-scratch_path interno opcional protegido. La auditoría independiente puede usar
-RawLocal; no se configura RawLocal global porque rompe carga Spark ML de modelos.
+La matriz24/100/1,000 × local[1]/[2]/[4] completó 9/9 casos con una repetición por
+celda, entradas fijas y controles lógicos. [Benchmarks](benchmarks/README.md):
+450 Parquet/1,015,682,574 bytes auditados independientemente. Caché probablemente
+caliente, orden fijo y JIT; hilos/particiones cambian juntos. Tiempo Silver excluye
+startup/comparación final; RSS incluye comparación y puede duplicar páginas.
+
+El benchmark usa destino temporal interno, distinto de producción externa NTFS.
+Runtime mantiene LocalFileSystem sin sidecars CRC, SHA-256 y scratch interno
+opcional. Los bloqueos NTFS también afectaron JSON/PNG:la mitigación no resuelve
+el volumen general. La recuperación E2E 100 local reutilizó 100/100 unidades Silver del benchmark, sin
+frames nuevos, para crear artefactos finales independientes:completada y auditada
+141 checks PASS. No equivale a resolver el volumen NTFS.
 
 No se auditó Gold/modelos de 1,000 porque no se generaron. No generar Gold sobre todo
 Silver por obligación. Mapas/hit objects son secundarios. Ver
 [decisiones](decisions.md),[plan](implementation-plan.md) y
 [informe técnico](technical_report.md). Repositorio público creado:
 [amme140905-afk/osu-coach](https://github.com/amme140905-afk/osu-coach);
-la publicación final del código/evidencia está en preparación.
+código publicado con CI verificada; evidencia final consolidada.
+
+## Estado de almacenamiento: mitigación parcial
+
+Se observaron bloqueos NTFS también al leer JSON/PNG pequeños, después de desactivar
+CRC. Scratch interno evita shuffle externo, pero no resuelve la disponibilidad del
+volumen. Las salidas externas 24/100/1,000 siguen como evidencia histórica auditada.
+Tras benchmarks se completó E2E 100 local reutilizando Silver n100-p2-r0:60.058 s,
+100unidades/36,363,956 bytes Silver,100,000 ejemplos Gold y modelos con métricas
+iguales al histórico dentro de 1e-11. La [auditoría final](validation/delivery100_audit.json)
+pasó 141 checks. Original intacto; notebook 01 Spark PASS 5 celdas/0 errores/11 PNG.
+
+Auditoría adicional: Silver 1,000 pasó 26 checks independientes
+([evidencia](validation/stage2_1000_audit.json)); no incluye Gold/modelos porque
+no se generaron para ese alcance. La integración reforzada pasó en 15.111 s.
+
+Notebooks verificados: 01 Spark, 5 celdas/0 errores/11 PNG; 02 offline, 8 celdas/0 errores/11 PNG.
+Evidencia: [notebook_execution.json](../results/notebook_execution.json).
+El video de exposición lo graba el autor del proyecto y queda fuera de esta entrega de software.

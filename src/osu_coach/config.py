@@ -34,7 +34,7 @@ def load_config(path: str | Path) -> dict:
         if not scratch.is_absolute():
             scratch = config_path.parent / scratch
         scratch = scratch.resolve()
-        if scratch == source or scratch.is_relative_to(source):
+        if scratch == source or scratch.is_relative_to(source) or source.is_relative_to(scratch):
             raise ValueError("Spark scratch must be outside the original dataset")
         cfg["paths"]["tmp"] = str(scratch)
     proc, ml = cfg["processing"], cfg["ml"]

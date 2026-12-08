@@ -3,6 +3,10 @@
 ## Etapa 2 verificada — recorrido funcional
 
 Informe: [stage2_validation.md](validation/stage2_validation.md).
+Validación final de entrega local: [delivery100_audit.json](validation/delivery100_audit.json),
+141 checks PASS, 100 replays, 100,000 ejemplos y 300,000 predicciones. Reutiliza
+Silver sin cobertura nueva; los artefactos finales son internos y no dependen del
+NTFS externo. Las ejecuciones anteriores siguientes se conservan como historial.
 50 pruebas unitarias PASS; integración Spark incremental/recuperación PASS;
 auditoría independiente de 24 replays con 135 checks PASS. Se contrastaron
 244,711 eventos raw, 24,000 ejemplos Gold, mismos example_id de tres modelos y
@@ -17,6 +21,12 @@ scratch interno/LocalFileSystem sin CRC sidecars están documentados en el infor
 Auditoría Silver de 1,000: 26 checks PASS, 11,515,904 eventos raw,
 123 Parquet/312,834,778 bytes con checksum, integridad de claves y conteos.
 Omite la ventana de reloj acumulado completa y no incluye Gold/modelos de 1,000.
+
+Benchmark: [benchmark_validation.md](validation/benchmark_validation.md),
+9/9 celdas PASS, tamaños24/100/1,000 ×1/2/4 hilos, cero reuso y fallos.
+450 Parquet/1,015,682,574 bytes con SHA-256 independiente. Una repetición por
+celda, caché probablemente caliente y resultados/scratch internos: sin afirmar
+escalamiento de clúster ni equivalencia con rendimiento del disco externo.
 
 ## Etapa 1 verificada — discovery
 

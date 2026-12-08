@@ -8,7 +8,13 @@ Entrega universitaria: **8 de diciembre de 2026**.
 → entrenamiento/evaluación → figuras con 24 y 100 replays; Silver con 1,000 replays.
 El corpus completo no se ha decodificado. Spark funciona en modo local, sin clúster
 físico distribuido. Auditoría independiente de 100: **141 checks PASS**; suite unitaria: **50 PASS**.
-Benchmarks comparativos y ejecución final del notebook permanecen pendientes.
+Benchmarks: **9/9 casos PASS**, con auditoría independiente de 450 archivos Parquet.
+Notebooks completos: 01 Spark **5 celdas/0 errores/11 PNG**, 02 offline
+**8 celdas/0 errores/11 PNG**. Recuperación E2E 100 local completada y auditada
+141 checks PASS. [Evidencia notebook](results/notebook_execution.json).
+CI verificada en un entorno limpio. El video de exposición lo graba el autor del
+proyecto; este paquete incluye código, informe, notebooks y figuras, sin video ni
+herramientas para generarlo.
 
 ## Resultados medidos
 
@@ -27,7 +33,8 @@ La evaluación separa train/validation/test por replay; no por jugador estable.
 [Informe técnico](docs/technical_report.md) · [Arquitectura](docs/architecture.md) ·
 [Contratos](docs/data_contracts.md) · [Discovery](docs/dataset_discovery.md) ·
 [Validación](docs/validation/stage2_validation.md) ·
-[Auditoría 100: 141 checks PASS](docs/validation/stage2_100_audit.json)
+[Auditoría100](docs/validation/stage2_100_audit.json) ·
+[Benchmarks 9 casos](docs/benchmarks/README.md)
 
 ## Requisitos y configuración
 
@@ -92,9 +99,18 @@ python3 scripts/validate_scaffold.py
 La auditoría compara contenido, claves, causalidad/splits, métricas y fuentes con
 lectores independientes. Una validación incompleta o bloqueada no se declara PASS.
 
-Para ejecutar `notebooks/01_data_engine_results.ipynb`, seleccionar el kernel del
-entorno y definir `OSU_COACH_CONFIG` y `OSU_COACH_EVALUATION` con rutas a configuración
-y evaluation.json. Alternativa para generar PNG:
+El notebook offline ejecutado [02_results_review.ipynb](notebooks/02_results_review.ipynb)
+revisa evidencia agregada sin depender de NTFS. Para regenerar EDA Spark con
+`notebooks/01_data_engine_results.ipynb`, usar el ejecutor reproducible del entorno:
+
+```bash
+.venv/bin/python scripts/execute_notebook.py --config configs/local.toml --evaluation "$EVALUATION_JSON" --output "$OUTPUT_NOTEBOOK"
+```
+
+El ejecutor usa el kernel del entorno, variables de configuración/evaluación y guarda
+un notebook nuevo fuera del dataset. No sobrescribe evidencia existente. También
+puede ejecutarse manualmente definiendo OSU_COACH_CONFIG y OSU_COACH_EVALUATION.
+Alternativa para generar PNG:
 
 ```bash
 .venv/bin/python scripts/ml/create_report.py --config configs/local.toml --evaluation "$EVALUATION_JSON"
@@ -117,5 +133,41 @@ Los benchmarks se muestran únicamente si existe evidencia medida; no se inventa
 No incluye web/API, usuarios, redes profundas ni recomendaciones. OSU/beatmaps y
 alineación avanzada son secundarios; NPY no se usa porque sus columnas no fueron
 validadas. Se prioriza correctitud, recorrido completo, reproducción y rúbrica antes
-de optimización o escala. La entrega requiere repositorio e informe y un video de
-10 minutos; no se declara completado el video por haber terminado el pipeline.
+de optimización o escala. La exposición de diez minutos la graba el autor del proyecto.
+
+## Benchmarks y límites de escala
+
+Nueve casos Silver de 24/100/1,000 replays con 1/2/4 hilos y particiones, una repetición
+por celda. Para 1,000, tiempos169.255/139.971/97.358 s y throughput5.908/7.144/10.271
+replays/s. La selección es primer N; caché probablemente caliente, orden fijo y JIT
+no controlados. El cronómetro excluye startup y comparación final; RSS incluye
+comparación y puede contar páginas compartidas más de una vez. Benchmark/scratch
+internos difieren de producción externa NTFS. No es evidencia de clúster físico
+ni una medición repetida de varianza.
+
+La extrapolación por cantidad de archivos sugiere 10.3–17.9 h para Silver completo
+y ~111 GiB a 2 hilos, solo orden de magnitud del prefijo observado, no presupuesto ni
+obligación de full. Ver [tabla, método y auditoría](docs/benchmarks/README.md).
+Código público inicial publicado en
+[amme140905-afk/osu-coach](https://github.com/amme140905-afk/osu-coach), con CI inicial
+PASS; el cierre de artefactos finales continúa.
+
+Recuperación local de entrega:100 replays,100,000 ejemplos Gold, train/validation/test
+72/13/15 replays,36,363,956 bytes Silver de 100 unidades exactas. El error euclídeo test
+regresión es 14.891854269147; coincide con el histórico dentro de 1e-11.
+[Auditoría final de entrega:141 checks PASS](docs/validation/delivery100_audit.json).
+Esto no resuelve NTFS general:los artefactos finales ya no dependen de ese volumen.
+
+## Evidencia visual y revisión sin dataset
+
+[Comparación de modelos](results/figures/models.png) ·
+[Benchmarks medidos](results/figures/benchmarks.png) ·
+[Resumen agregado](results/summary.json). Las figuras no incluyen nombres de jugadores.
+
+Para revisar sin descargar el dataset, abrir
+[02_results_review.ipynb](notebooks/02_results_review.ipynb) y ejecutar desde la raíz
+del clon con el entorno fijado. Consume exclusivamente results/summary.json,
+benchmarks agregados y PNG incluidos; no inicia Spark ni entrena. Su ejecución
+verificada produjo 8 celdas, 0 errores y 11 PNG. El notebook 01 ejecutó Spark sobre la
+recuperación local auditada de 100, sin lecturas del volumen externo ni nuevo
+entrenamiento;5 celdas, 0 errores y 11 PNG.

@@ -3,7 +3,9 @@
 Informe técnico preliminar para la entrega del 8 de diciembre de 2026.
 Corte de evidencia: recorridos completos de 24 y 100 replays y Silver de 1,000,
 ejecutados el 7 de diciembre. Auditoría independiente de 100: 141 checks PASS;
-50 pruebas unitarias PASS. Benchmarks y ejecución final del notebook pendientes;
+50 pruebas unitarias PASS. Benchmarks 9/9 PASS; notebook 02 offline8 celdas/0 errores/11 PNG;
+recuperación E2E 100 local final completada y auditada 141 checks PASS;
+notebook 01 Spark PASS 5 celdas/0 errores/11 PNG;
 no se presenta el corpus como procesado.
 
 ## Problema y objetivo
@@ -139,7 +141,7 @@ calidad, trayectoria acotada, comparación de modelos, cobertura y volúmenes.
 El notebook usa Spark para agregados; recoge solo bins, métricas pequeñas y una
 trayectoria limitada. No exporta nombres ni presenta un dashboard web.
 
-## Validación, rendimiento y limitaciones pendientes
+## Validación, rendimiento y limitaciones
 
 La suite registra50 pruebas unitarias PASS. El lector independiente y las auditorías
 contrastaron decoder, integridad, causalidad, splits y métricas de 24/100:135/141 checks
@@ -169,14 +171,29 @@ Silver de 1,000 confirmó 1,000 correctos/0 fallos,11,515,904 raw y11,512,918 cu
 No se creó Gold ni se entrenaron modelos sobre1,000. La cobertura Silver observada
 es 1,000/381,650=0.2620%; el índice completo sí fue ingerido.
 
-Un bloqueo posterior de I/O NTFS afectó shuffle/auditoría de 100. El runtime mantiene
-LocalFileSystem Hadoop compatible con carga de modelos, desactiva sidecars CRC en
-la instancia local y conserva SHA-256 de commits; scratch interno opcional está
-separado de la fuente. El cambio está documentado en
-[ADR0008](decisions/0008-storage-workaround.md). La auditoría de 100 se completó después del workaround:141 checks PASS. El
-intento bloqueado previo se conserva como incidente, no como validación exitosa. Benchmarks usarán un destino temporal local acotado y reservas, sin
-confundirlo con las salidas de producción externas. Resultados comparativos aún
-pendientes: no estimar el coste del corpus completo a partir de un lote sesgado.
+Un bloqueo posterior de I/O NTFS afectó shuffle/auditoría y persistió incluso al
+leer JSON/PNG pequeños. El runtime mantiene LocalFileSystem Hadoop compatible con
+carga de modelos, desactiva sidecars CRC y conserva SHA-256 de commits; scratch
+interno opcional evita usar ese volumen para shuffle. Estas medidas son una
+mitigación parcial, no una resolución del almacenamiento externo general.
+La auditoría externa de 100 se completó:141 checks PASS. Las salidas externas 24/100
+y Silver 1,000 conservan evidencia histórica; no se borran ni se reescriben.
+
+Los benchmarks usan destino temporal local acotado y reservas, distinto de la
+producción externa. Después se prepara un E2E local de 100 reutilizando Silver del
+caso n100-p2-r0, para disponer de modelos/figuras/notebook de entrega independientes
+del volumen bloqueado. Se observaron unos 13 GB internos libres y se prevén unos
+150 MB nuevos como presupuesto previo. El recorrido final local ya completó
+60.058 s, reutilizó 100/100 unidades Silver y generó cero frames nuevos; su auditoría
+independiente pasó 141 checks. Los36,363,956 bytes Silver pertenecen a100unidades
+exactas, distintos del histórico externo con batches compartidos.
+El dataset original permanece intacto. Cada nueva salida debe conservar snapshot,
+checksums, alcance y configuración reales. Consultar
+[ADR0008](decisions/0008-storage-workaround.md).
+
+La matriz comparativa completó 9/9 casos y su auditoría independiente PASS. El
+recorrido local final completó ejecución y auditoría. No estimar el coste del corpus
+completo a partir de un lote sesgado.
 
 Limitaciones: modo 0, split por replay, labels mayoritariamente interpolados, muestra
 intencional, caps de ejemplos/bytes y memoria de un replay por worker. No se han
@@ -198,6 +215,51 @@ Para análisis, fijar OSU_COACH_CONFIG y OSU_COACH_EVALUATION y ejecutar
 notebooks/01_data_engine_results.ipynb con el kernel del entorno. El README mantiene
 los comandos definitivos de pruebas/auditoría/benchmarks y la publicación de entrega.
 Repositorio público creado: [amme140905-afk/osu-coach](https://github.com/amme140905-afk/osu-coach).
-La carga final del código/evidencia está en preparación. El informe final añadirá
-benchmarks medidos, notebook ejecutado y video de diez minutos. No se declara el video
-completado ni el código íntegramente publicado en este corte.
+Código, informe, notebooks y figuras forman la entrega de software. El video de
+exposición lo graba el autor y queda fuera del paquete. Notebook 01 Spark: 5 celdas,
+0 errores y 11 PNG; notebook 02 offline: 8 celdas, 0 errores y 11 PNG.
+
+## Benchmark Silver final: 9 casos
+
+La [tabla completa](benchmarks/README.md) y [JSON agregado](benchmarks/results.json)
+registran 24/100/1,000 × 1/2/4, una repetición. Para 1,000: 169.255/139.971/97.358 s,
+5.908/7.144/10.271 replays/s y 258,571,340/311,310,594/318,418,421 bytes Parquet.
+La auditoría independiente contrastó 9 celdas,450 archivos y 1,015,682,574 bytes en 0.85 s.
+Igualdad lógica usa conteos, dt_sum y suma xxhash64 independiente del orden; no es
+prueba criptográfica de igualdad completa de filas.
+
+Caché de fuente probablemente caliente, orden fijo y JIT, no controlados; una repetición
+no estima varianza. Hilos y particiones varían juntos. El tiempo abarca Silver y
+excluye startup/comparación final; RSS sí incluye comparación y puede duplicar
+páginas compartidas al sumar procesos. Benchmark local interno no es comparación
+controlada con producción externa. Para 100, dos hilos fueron más rápidos que cuatro.
+
+Escalar los tiempos de 1,000 por 381.65 sugiere 10.3–17.9 h y ~111 GiB de Silver a 2 hilos;
+primer N es sesgado y no incluye todo coste de recuperación/etapas. Es una
+extrapolación orientativa, no autorización ni obligación de full.
+
+Auditoría adicional: Silver 1,000 pasó 26 checks independientes
+([evidencia](validation/stage2_1000_audit.json)); no incluye Gold/modelos porque
+no se generaron para ese alcance. La integración reforzada pasó en 15.111 s.
+
+## Recuperación local final auditada
+
+E2E 100 local completó 60.0582365 s con100/100 Silver reutilizados y cero frames nuevos.
+Silver contiene 36,363,956 bytes de 100 unidades; Gold conserva100,000 ejemplos y
+72/13/15 replays en train/validation/test. La predicción/evaluación coincide con el
+histórico dentro de 1e-11; error euclídeo test de regresión 14.891854269147.
+[delivery100_audit.json](validation/delivery100_audit.json) registra141 checks PASS.
+No se declara resuelto el volumen NTFS:esta recuperación evita depender de él.
+
+Ejecutor de notebook Spark reproducible (ejecución final PASS):
+
+```bash
+.venv/bin/python scripts/execute_notebook.py --config "$CONFIG_PATH" --evaluation "$EVALUATION_JSON" --output "$OUTPUT_NOTEBOOK"
+```
+
+No sobrescribe el notebook de evidencia ni escribe dentro del dataset original.
+El notebook 02 offline ya ejecutado es una evidencia distinta del notebook 01 Spark.
+
+Notebooks verificados: 01 Spark, 5 celdas/0 errores/11 PNG; 02 offline, 8 celdas/0 errores/11 PNG.
+Evidencia: [notebook_execution.json](../results/notebook_execution.json).
+El video de exposición lo graba el autor del proyecto y queda fuera de esta entrega de software.

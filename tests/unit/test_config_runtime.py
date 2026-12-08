@@ -76,7 +76,7 @@ max_iter=5
         ensure_resources(cfg)
         self.assertTrue((self.root/"scratch/spark").is_dir())
         (self.root/"source-alias").symlink_to(self.root/"source", target_is_directory=True)
-        for path in ('source/tmp', 'source-alias/tmp'):
+        for path in ('source/tmp', 'source-alias/tmp', '.'):
             with self.subTest(path=path), self.assertRaisesRegex(ValueError, "outside"):
                 self.load(configured.replace('scratch/spark', path))
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "files": 93,
+  "files": 111,
   "exclusions": [
     "local coordination",
     "local config",
@@ -8,7 +8,8 @@
     "Git",
     "raw data",
     "Parquet",
-    "large media"
+    "large media",
+    "video and video-generation tooling"
   ],
   "sanitization": [
     "private paths",

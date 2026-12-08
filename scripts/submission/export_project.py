@@ -7,10 +7,12 @@ ROOT=Path(__file__).resolve().parents[2]
 EXCLUDED_DIRS={'.git','.codex','.venv','venv','__pycache__','.pytest_cache','.ipynb_checkpoints',
                'artifacts','outputs','work','agents','agentes','node_modules','.cache'}
 EXCLUDED_FILES={'AGENTS.md','configs/local.toml','docs/agent-setup.md','docs/stage1-coordination.md',
-                'docs/decisions/0004-agents.md','docs/validation/setup-report.md'}
+                'docs/decisions/0004-agents.md','docs/validation/setup-report.md',
+                'requirements-presentation.txt','scripts/submission/create_video.py',
+                'docs/submission/video_script.md','results/video_manifest.json'}
 BINARY={'.osr','.osu','.npy','.parquet','.zip','.7z','.tar','.gz','.mp4','.mov','.mp3','.wav','.pdf','.pptx','.docx'}
 ALLOW_TOP={'.github','README.md','LICENSE','LICENSE.md','.gitignore','pyproject.toml','requirements.txt',
-           'requirements-lock.txt','requirements-discovery.txt','requirements-presentation.txt','src','scripts','tests','notebooks','docs','configs'}
+           'requirements-lock.txt','requirements-discovery.txt','requirements-presentation.txt','src','scripts','tests','notebooks','docs','configs','results'}
 
 
 def private_paths(text: str) -> str:
@@ -57,15 +59,20 @@ def export(destination: Path) -> dict:
         dirs[:]=sorted(d for d in dirs if d not in EXCLUDED_DIRS and not (Path(base)==ROOT and d=='data'))
         for filename in sorted(files):
             path=Path(base)/filename;rel=path.relative_to(ROOT)
+            if filename.endswith('.executed.ipynb'):continue
             if rel.parts[0] not in ALLOW_TOP or str(rel) in EXCLUDED_FILES or path.is_symlink():continue
             if rel.parts[0]=='configs' and filename not in ('example.toml','README.md'):continue
-            if path.suffix.lower() in BINARY or path.stat().st_size>2*1024**2:continue
+            limit = 10*1024**2 if path.suffix=='.ipynb' else 2*1024**2
+            if path.suffix.lower() in BINARY or path.stat().st_size>limit:continue
             if path.suffix in ('.pyc','.pyo') or filename.endswith(('.log','.lock')) and filename!='requirements-lock.txt':continue
             selected.append((path,rel))
     included={str(rel) for _,rel in selected};stage=destination.parent/f'.{destination.name}.staging-{uuid.uuid4().hex}'
     stage.mkdir(parents=True)
     for path,rel in selected:
         target=stage/rel;target.parent.mkdir(parents=True,exist_ok=True)
+        if rel.parts[0]=='results' and path.suffix.lower()=='.png':
+            shutil.copyfile(path,target)
+            continue
         try:text=path.read_text(encoding='utf-8')
         except UnicodeError:raise ValueError(f'Unexpected binary in export: {rel}')
         if path.suffix in ('.json','.ipynb'):
@@ -79,7 +86,7 @@ def export(destination: Path) -> dict:
             if path.suffix=='.md':text=markdown_links(text,rel,included)
         target.write_text(text,encoding='utf-8')
     # New tree is inspectable without any Git history, remote or author trailers.
-    report={'schema_version':'1.0.0','files':len(selected),'exclusions':['local coordination','local config','environments','Git','raw data','Parquet','large media'],
+    report={'schema_version':'1.0.0','files':len(selected),'exclusions':['local coordination','local config','environments','Git','raw data','Parquet','large media','video and video-generation tooling'],
             'sanitization':['private paths','playerName numeric extrema','JSON hash identifiers (full checksums retained locally)','notebook outputs','coauthor trailers']}
     (stage/'PUBLIC_EXPORT.json').write_text(json.dumps(report,indent=2)+'\n')
     os.rename(stage,destination)

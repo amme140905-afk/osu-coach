@@ -1,7 +1,7 @@
 # Plan de entrega v0.1 — estado y dependencias
 
 Actualización: 2026-12-07, America/Mexico_City. Entrega universitaria: 2026-12-08;
-la hora límite exacta no se ha proporcionado. Etapa 2 está autorizada y ejecutándose:
+la hora límite exacta no se ha proporcionado. Etapa 2 de software completada:
 el entorno, pipeline, entrenamiento en muestra y evaluación ya funcionan.
 El corpus completo no se ha procesado y no constituye un volumen mínimo de la rúbrica.
 
@@ -21,31 +21,29 @@ alcance: UI/API, usuarios, redes profundas, diagnóstico personalizado y recomen
 | 5 — E2E, modelos y figuras | PASS 24/100 | Persistencia, velocidad constante y dos regresiones Spark ML ajustadas solo en train; métricas micro/macro/p95; mismas observaciones;24,000 y 100,000 ejemplos Gold |
 | 6 — Silver 1,000 | Ejecutado | 1,000 correctos/0 fallos;11,515,904 eventos raw; sin Gold/modelos de 1,000; alcance 0.2620% del corpus OSR |
 | 7 — Validación independiente | PASS de alcance declarado | 50 pruebas unitarias;135 checks de 24 y141 checks de 100; integridad/causalidad/splits/métricas contrastados. No acredita corpus completo |
-| 8 — Benchmarks | Pendiente | Nueve casos 24/100/1,000×local[1]/[2]/[4], una repetición cada uno; manifiestos fijos, contadores, tiempos, bytes, recursos y equivalencia lógica; sin jobs competidores |
-| 9 — Notebook limpio | Pendiente ejecución final | Notebook corre con kernel del entorno y variables config/evaluation; conserva outputs agregados reales sin PII; figuras y tablas coinciden con manifiestos |
-| 10 — Informe, repo y video | En preparación | Export público limpio; publicación del nuevo repo en curso; informe con alcance/limitaciones; video 600 s con demostración verificable |
+| 8 — Benchmarks | 9/9 PASS, auditoría independiente PASS | Nueve casos 24/100/1,000 × local[1]/[2]/[4], una repetición;450 Parquet/1,015,682,574 bytes auditados;[método](benchmarks/README.md) |
+| 9 — Notebook limpio | Notebook 01 Spark PASS 5 celdas/0 errores/11 PNG;02 offline PASS 8/0/11 | Notebook corre con kernel del entorno y variables config/evaluation; conserva outputs agregados reales sin PII; figuras y tablas coinciden con manifiestos |
+| 10 — Informe y repositorio | Entregados | Código y evidencia sanitizados, sin agentes ni coautorías automáticas; informe y notebooks; video a cargo del autor |
 | 11 — Escala adicional | Condicionada, no obligatoria | Solo tras benchmarks/presupuesto/plazo viable; no generarGold ni entrenar sobre todoSilver por obligación |
 
 El [informe técnico](technical_report.md) mantiene resultados medidos24/100/1,000.
-La auditoría de 100 completó141 checksPASS. No llamar pendiente a esta auditoría en
-la entrega final; tampoco presentar esos checks como validación completa de 1,000.
+La auditoría final de 100 completó 141 checks PASS. La de 1,000 tiene alcance Silver
+acotado: 26 checks; no incluye Gold ni modelos.
 
-## Trabajo restante por prioridad
+## Secuencia completada y responsabilidad de exposición
 
-1. Ejecutar matriz de benchmarks acotada en destino local temporal (~1GB), con
-   local[1]/[2]/[4] para24/100/1,000. La producción permanece en disco externo.
-   El cambio de destino se declara: no comparar tiempos como si el I/O fuera idéntico.
-2. Verificar igualdad lógica/conteos entre niveles y publicar resumen agregado con
-   alcance de nuevas unidades/reutilización, bytes físicos medidos y parámetros.
-   Una repetición es evidencia exploratoria, no estimación robusta de variabilidad.
-3. Ejecutar notebook desde kernel limpio sobre un evaluation.json confirmado y la
-   configuración final. Guardar figuras/tablas agregadas y confirmar ausencia de PII.
-4. Sincronizar README/informe/roadmap con los resultados finales; exportar código,
-   dependencias y documentos sanitizados, excluyendo configuración local, coordinación,
-   dataset, Parquet, entornos e historial no deseado. Verificar enlaces en el clon.
-5. Publicar repositorio preparado y registrar su enlace real. Producir video de 600 s:
-   problema/dataset, arquitectura, demostraciónSparkParquet, ML/evaluación, pruebas,
-   benchmarks, reproducción y limitaciones. No declarar el video terminado sin archivo.
+1. Matriz de benchmarks completada9/9 y auditada:integrar resultados/limitaciones
+   sin afirmar varianza con una repetición, ni comparar NTFS externo con destino
+   interno como si fueran condiciones iguales. Ver [benchmarks](benchmarks/README.md).
+2. Recuperación E2E 100 local completada: 60.058 s,100/100 Silver reutilizados,
+   cero frames nuevos y 36,363,956 bytes Silver de 100 unidades exactas.
+   [Auditoría final](validation/delivery100_audit.json): 141 checks PASS.
+3. Notebooks finalizados:01 Spark5 celdas/0 errores/11 PNG;02 offline8 celdas/0 errores/11 PNG.
+   Evidencia agregada en results/notebook_execution.json y results/figures.
+4. Código publicado en [GitHub](https://github.com/amme140905-afk/osu-coach),
+   con CI y exportación sanitizada sin agentes ni datos originales.
+5. La exposición en video la graba el autor del proyecto; queda fuera de este
+   paquete y del trabajo de implementación. El corpus completo sigue siendo opcional.
 
 ## Recursos y condiciones de parada
 
@@ -72,3 +70,15 @@ históricos del estado previo: sus frases «no instalado/no entrenar» describen
 etapa. El estado vigente es este plan, la arquitectura implementada y ADR0007/0008.
 No anticipar autosupervisión, modelos de diagnóstico, perfiles longitudinales ni
 recomendaciones; preservar unidades, linaje, versiones y módulos para permitirlas después.
+
+Auditoría adicional: Silver 1,000 pasó 26 checks independientes
+([evidencia](validation/stage2_1000_audit.json)); no incluye Gold/modelos porque
+no se generaron para ese alcance. La integración reforzada pasó en 15.111 s.
+
+Actualización de cierre:recuperación E2E 100 local auditada 141 checks PASS;
+notebook 01 Spark PASS 5 celdas/0 errores/11 PNG mediante scripts/execute_notebook.py
+(--config,--evaluation,--output). Video de exposición a cargo del autor del proyecto; no se incluye en el paquete.
+
+Notebooks verificados: 01 Spark, 5 celdas/0 errores/11 PNG; 02 offline, 8 celdas/0 errores/11 PNG.
+Evidencia: [notebook_execution.json](../results/notebook_execution.json).
+El video de exposición lo graba el autor del proyecto y queda fuera de esta entrega de software.

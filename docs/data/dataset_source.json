@@ -1,0 +1,13 @@
+{
+  "ref": "skihikingkevin/ordr-replay-dump",
+  "title": "o!rdr osu standard replay dump",
+  "licenseName": "CC0: Public Domain",
+  "lastUpdated": "2022-11-27T07:56:08.757Z",
+  "url": "https://www.kaggle.com/datasets/skihikingkevin/ordr-replay-dump",
+  "metadata_source": "https://www.kaggle.com/api/v1/datasets/list?search=ordr-replay-dump",
+  "verified_at_utc": "2026-12-08T22:12:58.952611+00:00",
+  "download_url_confirmed_by_owner": true,
+  "local_copy_exact_remote_version_verified": false,
+  "local_inventory_bytes": 31513865549,
+  "note": "Licencia declarada por el publicador en Kaggle; no se redistribuyen originales. El inventario local es la autoridad del volumen usado."
+}

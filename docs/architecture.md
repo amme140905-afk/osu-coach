@@ -1,6 +1,6 @@
 # Arquitectura implementada — Data Engine v0.1
 
-Estado al 2026-12-07: recorridos completos de 24 y100 replays ejecutados con
+Estado final al 2026-12-08: recorridos completos de 24 y100 replays ejecutados con
 Spark local, Parquet, Gold, modelos y figuras; Silver de 1,000 ejecutado sin Gold/modelos.
 Auditorías independientes:135 checks de 24 y141 checks de 100 PASS;50 pruebas unitarias
 PASS. Matriz de benchmarks9/9 PASS y notebook 02 offline ejecutado8 celdas/0 errores/11 PNG.
@@ -91,21 +91,20 @@ que un notebook reconstruya el alcance exacto. Datos/modelos publicados no se
 sobrescriben. Cambios de decoder originan nuevas unidades; los intentos previos
 permanecen como evidencia histórica.
 
-## Recursos y configuración
+## Recursos y configuración al cierre
 
-El disco externo NTFS3 tiene aproximadamente 1.52 TB libres y pasó una prueba acotada
-de escritura/lectura, fsync y rename. Esto elimina el bloqueo anterior por 4.7 GB
-internos. En el corte actual hay unos 14 GB internos libres y 10 GiB de RAM
-disponible; cifras variables, comprobadas al iniciar cada job. `configs/local.toml`
-centraliza input/output y deriva Bronze/Silver/Gold/tmp/modelos/reportes. Repositorio
-y fuente permanecen en su ubicación; temporales Spark/salidas usan disco externo.
-Reservas: 3 GiB internos y 20 GiB externos. No borrar ni formatear para ganar espacio.
+La entrega del 8 de diciembre utiliza exclusivamente almacenamiento interno.
+El HDD externo tiene inconsistencias NTFS y su recuperación queda pospuesta;
+los resultados externos de los pilotos se conservan como evidencia histórica,
+sin afirmar disponibilidad ni integridad actual. Una prueba inicial favorable
+no garantizó estabilidad posterior bajo carga.
 
-El piloto de 24 confirma 244,711 eventos raw (244,639 cursor), 1,371,241 bytes OSR y
-7,016,445 bytes Parquet Silver en 8.474 s. Gold selecciona 24,000 de 242,095 anchors
-válidos antes del cap; recorrido completo medido 31.316 s en esa ejecución. No son
-benchmarks repetidos ni extrapolación segura a corpus. El full es físicamente más
-plausible con el nuevo disco, pero tiempo, expansión y cobertura aún no se han medido.
+`configs/local.toml` centraliza input/output y scratch; se excluye del repositorio.
+El perfil portable usa placeholders. Se conserva una reserva interna de 3 GiB;
+la clave histórica de reserva externa no acredita uso o disponibilidad del HDD.
+No se realizan más ejecuciones ni optimizaciones durante el cierre.
+
+![Arquitectura de la entrega](../results/figures/architecture.svg)
 
 ## Dependencias y siguiente puerta
 

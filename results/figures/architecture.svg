@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" role="img" aria-labelledby="title desc">
+<title id="title">Arquitectura osu! Coach v0.1 Data Engine</title>
+<desc id="desc">Fuentes inmutables a Bronze, Silver y Gold; modelos y evidencia. Parquet y manifests versionados en almacenamiento interno.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="#35587a"/></marker></defs>
+<rect width="1000" height="720" fill="#f5f8fc"/>
+<text x="500" y="38" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="bold" fill="#17324d">osu! Coach v0.1 · Data Engine</text>
+<rect x="80" y="80" width="840" height="70" rx="10" fill="white" stroke="#35587a" stroke-width="2"/>
+<text x="500.0" y="110" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#17324d">Fuentes originales inmutables</text>
+<text x="500.0" y="135" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#284a65">Índice CSV · replays OSR · beatmaps opcionales</text>
+<rect x="80" y="195" width="245" height="100" rx="10" fill="white" stroke="#35587a" stroke-width="2"/>
+<text x="202.5" y="225" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#17324d">Bronze · Spark</text>
+<text x="202.5" y="250" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#284a65">Índice completo: 381,570 filas</text>
+<rect x="375" y="195" width="245" height="100" rx="10" fill="white" stroke="#35587a" stroke-width="2"/>
+<text x="497.5" y="225" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#17324d">Silver · Spark + decoder OSR</text>
+<text x="497.5" y="250" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#284a65">Metadata · eventos raw · errores</text>
+<rect x="675" y="195" width="245" height="100" rx="10" fill="white" stroke="#35587a" stroke-width="2"/>
+<text x="797.5" y="225" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#17324d">Gold · PySpark</text>
+<text x="797.5" y="250" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#284a65">Split por replay · ventanas causales</text>
+<rect x="375" y="355" width="245" height="100" rx="10" fill="white" stroke="#35587a" stroke-width="2"/>
+<text x="497.5" y="385" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#17324d">Spark ML + referencias</text>
+<text x="497.5" y="410" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#284a65">Persistencia · velocidad · regresión X/Y</text>
+<rect x="375" y="515" width="245" height="90" rx="10" fill="white" stroke="#35587a" stroke-width="2"/>
+<text x="497.5" y="545" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#17324d">Evidencia de evaluación</text>
+<text x="497.5" y="570" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#284a65">Métricas · predicciones · notebooks · PNG</text>
+<path d="M202,150 V190" fill="none" stroke="#35587a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M497,150 V190" fill="none" stroke="#35587a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M325,245 H370" fill="none" stroke="#35587a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M620,245 H670" fill="none" stroke="#35587a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M797,295 V405 H625" fill="none" stroke="#35587a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M497,455 V510" fill="none" stroke="#35587a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="500" y="650" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#17324d">Parquet por capas · manifests SHA-256 · esquemas versionados</text>
+<text x="500" y="678" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#17324d">Configuración central · lotes reanudables · auditoría independiente · almacenamiento interno</text>
+</svg>

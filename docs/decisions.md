@@ -61,3 +61,17 @@ sesgados por primer N. Producción externa y benchmark interno tienen I/O distin
 Notebooks verificados: 01 Spark, 5 celdas/0 errores/11 PNG; 02 offline, 8 celdas/0 errores/11 PNG.
 Evidencia: [notebook_execution.json](../results/notebook_execution.json).
 El video de exposición lo graba el autor del proyecto y queda fuera de esta entrega de software.
+
+## Cierre definitivo — 8 de diciembre de 2026
+
+Se congela v0.1 para la entrega: código y resultados experimentales permanecen
+intactos; solo se consolida documentación y evidencia de disponibilidad/integridad.
+El HDD externo queda fuera de uso y su recuperación se pospone. La entrega usa
+Bronze completo y E2E interno auditado de 100 replays; Silver 1,000 se describe como
+evidencia histórica, sin afirmar integridad actual de los artefactos externos.
+No se amplía cobertura, no se entrena ni se ejecutan nuevos benchmarks.
+
+La fuente del corpus queda identificada por el propietario como Kaggle
+`skihikingkevin/ordr-replay-dump`; la API declara CC0. Se conserva metadato de
+procedencia sin redistribuir originales. Los perfiles longitudinales y demás
+objetivos futuros siguen fuera de v0.1.

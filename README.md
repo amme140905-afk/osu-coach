@@ -4,6 +4,16 @@ Motor batch reproducible para convertir replays OSR en telemetría espaciotempor
 Parquet y un baseline causal de movimiento del cursor con Apache Spark.
 Entrega universitaria: **8 de diciembre de 2026**.
 
+**Cierre definitivo:** solo almacenamiento interno y evidencia existente. Sin nuevas
+corridas, entrenamiento o acceso al HDD externo. Corpus inventariado: **31.51 GB**;
+índice completo: **381,570 partidas**; Silver histórico: **1,000 replays**;
+experimento interno auditado: **100 replays**. Los resultados externos no se
+presentan como actualmente verificables.
+
+[Informe definitivo](docs/technical_report.md) ·
+[Referencia técnica y entrega](docs/delivery_reference.md) ·
+[Procedencia/adquisición del dataset](docs/dataset_acquisition.md)
+
 **Implementado y ejecutado:** Bronze del índice completo; recorridos Silver → Gold
 → entrenamiento/evaluación → figuras con 24 y 100 replays; Silver con 1,000 replays.
 El corpus completo no se ha decodificado. Spark funciona en modo local, sin clúster
@@ -51,7 +61,8 @@ cp configs/example.toml configs/local.toml
 Editar `configs/local.toml`: `paths.input` apunta al dataset descomprimido y
 `paths.output` a un directorio existente, escribible y separado. El dataset debe
 contener index.csv, replays/osr y los directorios inventariados. No se descarga ni
-se redistribuye aquí. Licencia/procedencia se documentan antes de redistribuir datos.
+se redistribuye aquí. Fuente: [o!rdr osu standard replay dump en Kaggle](https://www.kaggle.com/datasets/skihikingkevin/ordr-replay-dump),
+CC0 declarado por el publicador. Ver [adquisición](docs/dataset_acquisition.md).
 
 La configuración centraliza recursos Spark, límites de decodificación, batch,
 semillas, ventanas y reservas de 3 GiB internos/20 GiB externos. Las rutas de negocio
@@ -59,10 +70,30 @@ no están fijadas al equipo. Mantener el dataset inmutable. Un único job intens
 adquiere lock. La configuración Hadoop global no debe redirigir los jobs a HDFS;
 el runtime usa filesystem local explícito. Consulte [configuración](configs/README.md).
 
-El almacenamiento externo pasó fsync/rename en prueba acotada, pero bajo carga
-posterior se observaron bloqueos de I/O NTFS. Las ejecuciones nuevas deben usar el
-perfil de almacenamiento confirmado por el README/runtime final y no asumir que una
-prueba pequeña garantiza comportamiento bajo shuffle. No formatear ni borrar datos.
+El almacenamiento externo queda excluido de la entrega por inconsistencias NTFS.
+Su recuperación se pospone. Los artefactos internos finales y las evidencias
+agregadas permiten revisar el trabajo sin utilizarlo.
+
+## Demostración de cierre sin nuevos experimentos
+
+Desde la raíz del clon, consultar `docs/technical_report.md`, las once figuras
+experimentales y el diagrama en `results/figures/`, y los notebooks publicados.
+Para mostrar la tabla guardada sin Spark, descarga ni entrenamiento:
+
+```bash
+python3 -c 'import json; d=json.load(open("results/summary.json")); print(json.dumps(d["models_test"], indent=2))'
+python3 scripts/validate_scaffold.py
+```
+
+Para la revisión interactiva de agregados ya disponibles:
+
+```bash
+.venv/bin/jupyter notebook notebooks/02_results_review.ipynb
+```
+
+El notebook 02 lee únicamente JSON/PNG incluidos. Los siguientes comandos se
+conservan como documentación de **reproducción futura**; no se ejecutan para el
+cierre y producen salidas nuevas. Nunca apuntar a resultados ya auditados.
 
 ## Reproducir el pipeline
 

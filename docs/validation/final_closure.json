@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "verified_at_utc": "2026-12-08T22:13:26.356225+00:00",
+  "verification": "Read-only checksum and metadata checks; no Spark, decoding, training or benchmarks executed.",
+  "internal_artifacts": {
+    "status": "PASS",
+    "existing_delivery_metadata_unchanged": true,
+    "files_checked": 34,
+    "bytes_checked": 134659146,
+    "stages": {
+      "bronze": {
+        "files": 2,
+        "bytes": 52758508
+      },
+      "silver": {
+        "files": 12,
+        "bytes": 36363956
+      },
+      "gold": {
+        "files": 5,
+        "bytes": 15687548
+      },
+      "evaluation": {
+        "files": 15,
+        "bytes": 29849134
+      }
+    },
+    "external_history_verified": false,
+    "external_reason": "Volume unmounted and dirty; no mount or writes attempted."
+  },
+  "metrics_match_audited_evaluation": true,
+  "models_available_locally": 2,
+  "prediction_parquet_available_locally": true,
+  "published_notebooks": 2,
+  "experimental_png_files": {
+    "benchmarks.png": {
+      "bytes": 33799,
+      "width": 1170,
+      "height": 585,
+      "sha256": "fb3b0580c87bb3a2099f3dd11e580a0f03fef3cb01ab2faae7c87d5155d4f33c"
+    },
+    "corpus_coverage.png": {
+      "bytes": 34538,
+      "width": 1050,
+      "height": 600,
+      "sha256": "578f33470cd3cffefdfab038ca8d4612e74f25ec57ba1deb3d7933a03e37d024"
+    },
+    "displacement.png": {
+      "bytes": 35437,
+      "width": 1200,
+      "height": 600,
+      "sha256": "39b40fc06bdb51dc9c0de9bfa1f5bc5756cc27be34c13267d07ba784cbe05172"
+    },
+    "intervals.png": {
+      "bytes": 36818,
+      "width": 1200,
+      "height": 600,
+      "sha256": "48cc752de79bd3c4bb137e02440486c56a4f0920442885846967e05ac77d45f0"
+    },
+    "models.png": {
+      "bytes": 51603,
+      "width": 1350,
+      "height": 600,
+      "sha256": "13c4fe2a6f529170b4e1a8420973e5bfe4da3872770158af01e4fefefc361ad7"
+    },
+    "quality.png": {
+      "bytes": 49791,
+      "width": 1500,
+      "height": 750,
+      "sha256": "71fef53f3edfca4fb5642b453e7d0379f7a47f4f7461104373e75c122021318b"
+    },
+    "raw_intervals.png": {
+      "bytes": 41328,
+      "width": 1200,
+      "height": 600,
+      "sha256": "026d724beb2d59bd2dc895b512c3f9fab995e7438b4c569b8933969996f5e62c"
+    },
+    "silver_volume.png": {
+      "bytes": 39580,
+      "width": 1200,
+      "height": 600,
+      "sha256": "3310c1781d27bb10179859365198564e32fdb7e68c224088daae39320440e050"
+    },
+    "speed.png": {
+      "bytes": 38911,
+      "width": 1200,
+      "height": 600,
+      "sha256": "e36dd4fc5764d8311df24a371dbbc9141edc8f31d12b24174cb9f7d65cf43766"
+    },
+    "trajectory.png": {
+      "bytes": 92756,
+      "width": 1050,
+      "height": 750,
+      "sha256": "f5f5e14e41b4823813593c7855b8020fd9180af16a94206502cb6c1b9a63729f"
+    },
+    "volume.png": {
+      "bytes": 35284,
+      "width": 1050,
+      "height": 600,
+      "sha256": "534160eba708af45186e63dd4015c4673d6d0f524da2b4ed3a356ae6fce8039f"
+    }
+  },
+  "original_zip_sha256_verified": true,
+  "original_zip_crc_verified": true,
+  "external_storage_accessed": false,
+  "prior_ci": {
+    "commit": "935643b47013976b286deab58912ba51fb3cc107",
+    "run_number": 3,
+    "conclusion": "success"
+  },
+  "scope": {
+    "corpus_logical_bytes": 31513865549,
+    "bronze_index_rows": 381570,
+    "historical_silver_replays": 1000,
+    "internal_e2e_replays": 100,
+    "gold_examples": 100000,
+    "test_examples": 15000,
+    "test_replays": 15
+  },
+  "published_data_policy": "No original data, individual trajectories as tables, model metadata with private paths, local config or agent folders. Aggregate figures retained."
+}

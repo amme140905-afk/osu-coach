@@ -1,203 +1,348 @@
-# osu! Coach — v0.1 Data Engine
+<div align="center">
 
-Motor batch reproducible para convertir replays OSR en telemetría espaciotemporal,
-Parquet y un baseline causal de movimiento del cursor con Apache Spark.
-Entrega universitaria: **8 de diciembre de 2026**.
+# osu! Coach
 
-**Cierre definitivo:** solo almacenamiento interno y evidencia existente. Sin nuevas
-corridas, entrenamiento o acceso al HDD externo. Corpus inventariado: **31.51 GB**;
-índice completo: **381,570 partidas**; Silver histórico: **1,000 replays**;
-experimento interno auditado: **100 replays**. Los resultados externos no se
-presentan como actualmente verificables.
+### Replay analytics · Data engineering · Machine learning
 
-[Informe definitivo](docs/technical_report.md) ·
-[Referencia técnica y entrega](docs/delivery_reference.md) ·
-[Procedencia/adquisición del dataset](docs/dataset_acquisition.md)
+**v0.1 — Data Engine**
 
-**Implementado y ejecutado:** Bronze del índice completo; recorridos Silver → Gold
-→ entrenamiento/evaluación → figuras con 24 y 100 replays; Silver con 1,000 replays.
-El corpus completo no se ha decodificado. Spark funciona en modo local, sin clúster
-físico distribuido. Auditoría independiente de 100: **141 checks PASS**; suite unitaria: **50 PASS**.
-Benchmarks: **9/9 casos PASS**, con auditoría independiente de 450 archivos Parquet.
-Notebooks completos: 01 Spark **5 celdas/0 errores/11 PNG**, 02 offline
-**8 celdas/0 errores/11 PNG**. Recuperación E2E 100 local completada y auditada
-141 checks PASS. [Evidencia notebook](results/notebook_execution.json).
-CI verificada en un entorno limpio. El video de exposición lo graba el autor del
-proyecto; este paquete incluye código, informe, notebooks y figuras, sin video ni
-herramientas para generarlo.
+Del movimiento de un jugador a datos estructurados, experimentos reproducibles y predicciones del cursor.
 
-## Resultados medidos
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![Apache Spark 3.5.7](https://img.shields.io/badge/Apache%20Spark-3.5.7-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
+![Java 11](https://img.shields.io/badge/Java-11-ED8B00?style=flat-square)
+![Apache Parquet](https://img.shields.io/badge/Storage-Parquet-56B3D6?style=flat-square)
+![Data Engine v0.1](https://img.shields.io/badge/Version-v0.1-FF66AA?style=flat-square)
 
-| Ejecución | Replays correctos/fallidos | Eventos raw | Gold | Tiempo total |
+[Arquitectura](#arquitectura) · [Resultados](#resultados) · [Comenzar](#comenzar) · [Documentación](#documentación) · [Roadmap](#roadmap)
+
+</div>
+
+---
+
+## ¿Qué es osu! Coach?
+
+**osu! Coach** es un proyecto de análisis de telemetría de [osu!](https://osu.ppy.sh/), un juego de ritmo en el que la coordinación entre el cursor y las pulsaciones es fundamental. Cada replay registra una secuencia de posiciones, tiempos y teclas que puede revelar cómo se mueve un jugador a lo largo de una partida.
+
+La visión del proyecto es transformar esos registros en información útil para estudiar el desempeño y, en el futuro, generar perfiles de habilidad y recomendaciones de entrenamiento.
+
+La primera versión se centra en los cimientos: **un motor de datos por lotes, trazable y reproducible**, construido con Apache Spark. Convierte replays binarios en tablas analíticas y demuestra su utilidad mediante un experimento de predicción del movimiento del cursor a 32 ms.
+
+> [!NOTE]
+> La versión actual no es todavía un entrenador de juego. No diagnostica habilidades, no recomienda mapas y no incluye una interfaz web. Su aportación es la infraestructura de datos y la evaluación experimental sobre la que podrán construirse esas funciones.
+
+## El proyecto en cifras
+
+<div align="center">
+
+| Corpus inventariado | Índice Bronze | Silver histórico | Gold definitivo |
+| :---: | :---: | :---: | :---: |
+| **31.51 GB** | **381,570** | **11.52 M** | **100,000** |
+| 821,359 archivos | partidas indexadas | eventos de 1,000 replays | ejemplos de 100 replays |
+
+| Predicción | Procesamiento | Validación |
+| :---: | :---: | :---: |
+| **−15.63% RMSE** | **1.74×** aceleración | **141** checks E2E |
+| frente a velocidad constante | 1,000 replays, 1 vs. 4 hilos | experimento interno de 100 replays |
+
+</div>
+
+El corpus completo fue inventariado y su índice fue ingerido en Bronze; **no se decodificaron todos los replays**. Las cifras de Silver histórico y del experimento definitivo corresponden a ejecuciones con alcances diferentes.
+
+## Arquitectura
+
+El pipeline utiliza una arquitectura por capas para separar la ingesta, la decodificación, la preparación de características y el aprendizaje automático.
+
+<div align="center">
+  <img src="results/figures/architecture.svg" alt="Arquitectura de osu! Coach: fuentes, Bronze, Silver, Gold y evaluación" width="820" />
+</div>
+
+| Capa | Responsabilidad | Resultado |
+| --- | --- | --- |
+| **Bronze** | Ingesta del índice CSV mediante Spark, esquema explícito e identidad de fuentes. | Índice Parquet y manifiesto de integridad. |
+| **Silver** | Decodificación de `.osr`, preservación de eventos, relojes, ordinales, modificadores y anomalías. | Tablas de replays y frames en Parquet. |
+| **Gold** | Segmentación temporal, división por replay y construcción de ventanas causales. | Ejemplos con características y etiquetas para ML. |
+| **Evaluación** | Comparación de referencias y regresiones mediante Spark ML. | Predicciones, métricas, modelos y visualizaciones. |
+
+El motor incorpora publicación mediante staging y commits, verificación SHA-256, registro de errores por fuente y reutilización de unidades compatibles e íntegras. Los originales permanecen inmutables. Spark se ejecuta en modo local, con paralelismo dentro de una sola máquina; no se ha validado un clúster físico.
+
+<details>
+<summary><strong>Stack tecnológico</strong></summary>
+
+| Tecnología | Uso |
+| --- | --- |
+| Python 3.12.3 | Implementación del motor y herramientas de ejecución. |
+| osrparse 7.0.1 | Interpretación de archivos OSR. |
+| PySpark 3.5.7 / Java 11 | Procesamiento paralelo y ejecución de Spark. |
+| Spark SQL / DataFrames | Esquemas, transformaciones, agregaciones y uniones. |
+| Apache Parquet | Persistencia columnar de datos analíticos. |
+| Spark ML | Ajuste y evaluación de regresiones. |
+| NumPy / Matplotlib / Jupyter | Análisis exploratorio y visualización. |
+| unittest / GitHub Actions | Pruebas automatizadas e integración continua. |
+
+</details>
+
+[Arquitectura detallada](docs/architecture.md) · [Contratos de datos](docs/data_contracts.md)
+
+## Dataset
+
+Fuente: [o!rdr osu standard replay dump — skihikingkevin, Kaggle](https://www.kaggle.com/datasets/skihikingkevin/ordr-replay-dump).
+
+| Componente | Archivos | Tamaño decimal |
+| --- | ---: | ---: |
+| Índice CSV | 1 | 180.19 MB |
+| Replays `.osr` | 381,650 | 23.25 GB |
+| Archivos `.npy` | 381,650 | 6.06 GB |
+| Beatmaps `.osu` | 58,058 | 2.02 GB |
+| **Total** | **821,359** | **31.51 GB** |
+
+Los archivos `.osr` contienen el movimiento registrado del jugador; los `.osu` describen los objetos del mapa. En v0.1 se decodifican replays OSR. Los beatmaps se inventarían, pero todavía no se alinean con la trayectoria; los NPY no se utilizan porque su semántica no se ha validado.
+
+El publicador del dataset declara CC0. La versión remota exacta de la copia local no se certificó. Este repositorio no redistribuye los archivos originales ni las tablas completas de telemetría.
+
+[Adquisición y procedencia](docs/dataset_acquisition.md) · [Exploración inicial](docs/dataset_discovery.md)
+
+## Predicción del cursor
+
+El experimento de v0.1 responde una pregunta concreta: **¿dónde estará el cursor 32 ms después, si solo conocemos su movimiento reciente?**
+
+Se utilizan tres observaciones, incluida el ancla actual, para construir un vector de 17 características causales:
+
+| Características | Cantidad |
+| --- | ---: |
+| Posición actual X/Y | 2 |
+| Desplazamiento X/Y, intervalo y velocidad X/Y recientes | 5 |
+| Desplazamiento X/Y, intervalo y velocidad X/Y anteriores | 5 |
+| Bits de pulsación M1, M2, K1, K2 y smoke | 5 |
+| **Total** | **17** |
+
+El objetivo contiene las coordenadas futuras X/Y. Cuando no existe una observación exactamente a 32 ms, se utiliza interpolación entre observaciones posteriores al ancla, con separación máxima de 50 ms y sin extrapolar. Las observaciones futuras nunca forman parte de las entradas.
+
+La división se realiza por replay antes de construir ventanas: 72 partidas de entrenamiento, 13 de validación y 15 de prueba. Cada replay aporta hasta 1,000 ejemplos. El conjunto definitivo incluye 9,899 etiquetas exactas y 90,101 interpoladas.
+
+Se comparan tres métodos sobre los mismos ejemplos:
+
+- **Persistencia:** conserva la última posición del cursor.
+- **Velocidad constante:** prolonga el movimiento más reciente durante 32 ms.
+- **Regresión lineal:** aprende dos funciones, una para X y otra para Y, con Spark ML y ajuste exclusivo en entrenamiento.
+
+## Resultados
+
+### Evaluación predictiva
+
+Conjunto de prueba: **15,000 ejemplos de 15 replays**, pertenecientes al experimento definitivo de 100 replays. Todas las métricas están expresadas en unidades de coordenadas del replay; menor es mejor.
+
+| Modelo | Error euclídeo medio | RMSE espacial | p95 de distancia | RMSE macro |
 | --- | ---: | ---: | ---: | ---: |
-| Discovery 24, recorrido completo | 24/0 | 244,711 | 24,000 ejemplos | 31.316 s |
-| Primeros 100, recorrido completo | 100/0 | 1,276,801 | 100,000 ejemplos | 68.998 s |
-| Primeros 1,000, Silver solamente | 1,000/0 | 11,515,904 | No generado | 119.276 s |
+| Persistencia | 25.421 | 37.043 | 77.920 | 36.117 |
+| Velocidad constante | 15.924 | 27.109 | 52.736 | 25.564 |
+| **Regresión lineal** | **14.892** | **22.871** | **44.918** | **21.718** |
 
-Test de 100: 15,000 ejemplos pertenecientes a 15 replays; mismas observaciones para
-los tres modelos. Error euclídeo medio: persistencia 25.421, velocidad constante 15.924,
-regresión 14.892. RMSE espacial: 37.043/27.109/22.871 respectivamente. Son resultados
-de subconjuntos reproducibles, no una promesa de generalización o superioridad.
-La evaluación separa train/validation/test por replay; no por jugador estable.
+<div align="center">
+  <img src="results/figures/models.png" alt="Comparación experimental del error de los modelos" width="720" />
+</div>
 
-[Informe técnico](docs/technical_report.md) · [Arquitectura](docs/architecture.md) ·
-[Contratos](docs/data_contracts.md) · [Discovery](docs/dataset_discovery.md) ·
-[Validación](docs/validation/stage2_validation.md) ·
-[Auditoría100](docs/validation/stage2_100_audit.json) ·
-[Benchmarks 9 casos](docs/benchmarks/README.md)
+Frente a velocidad constante, la regresión redujo el error euclídeo medio un **6.48%**, el RMSE espacial un **15.63%** y el p95 aproximadamente un **14.83%**. Las mejoras en las métricas sensibles a errores grandes fueron proporcionalmente mayores que en el error medio. Son resultados descriptivos de esta muestra, no evidencia de superioridad general ni de significancia estadística.
 
-## Requisitos y configuración
+### Procesamiento y rendimiento
 
-Entorno verificado: Python 3.12.3, Java 11, PySpark 3.5.7, osrparse 7.0.1. Parquet es el
-almacenamiento analítico. NumPy/Matplotlib/Jupyter realizan análisis y visualización.
-setuptools 75.8.0 resuelve compatibilidad ML con Python 3.12.
+Se conservaron nueve mediciones de Silver con tamaños de 24, 100 y 1,000 replays y configuraciones de 1, 2 y 4 hilos/particiones. Para el lote de 1,000:
+
+| Configuración | Tiempo Silver | Replays/s | RSS agregado |
+| --- | ---: | ---: | ---: |
+| `local[1]` | 169.255 s | 5.908 | 1.247 GiB |
+| `local[2]` | 139.971 s | 7.144 | 1.618 GiB |
+| `local[4]` | **97.358 s** | **10.271** | 2.081 GiB |
+
+<div align="center">
+  <img src="results/figures/benchmarks.png" alt="Benchmarks de procesamiento Silver para distintos tamaños y niveles de paralelismo" width="720" />
+</div>
+
+Cuatro hilos redujeron el tiempo observado un **42.48%**, con un aumento del RSS del **66.88%** frente a uno. En el lote de 100, dos hilos fueron más rápidos que cuatro. Esto muestra un compromiso entre rendimiento y recursos, no escalabilidad lineal demostrada.
+
+Las mediciones tienen una repetición por configuración; hilos y particiones variaron juntos y no se controlaron completamente caché ni calentamiento de la JVM. El tiempo Silver excluye el arranque de Spark y la comparación final; RSS incluye esta última y puede contabilizar páginas compartidas más de una vez.
+
+[Informe técnico](docs/technical_report.md) · [Resumen numérico](results/summary.json) · [Benchmarks completos](docs/benchmarks/README.md)
+
+## Comenzar
+
+### 1. Explorar los resultados sin descargar el dataset
+
+Puedes revisar las figuras y métricas publicadas directamente en GitHub o abrir el [notebook de revisión offline](notebooks/02_results_review.ipynb). Este notebook trabaja con agregados y figuras existentes: no requiere iniciar Spark, descargar el corpus ni entrenar modelos.
+
+```bash
+git clone https://github.com/amme140905-afk/osu-coach.git
+cd osu-coach
+
+python3 -c 'import json; d=json.load(open("results/summary.json")); print(json.dumps(d["models_test"], indent=2))'
+```
+
+### 2. Preparar el entorno
+
+El entorno de referencia utiliza Python 3.12.3 y Java 11. Los siguientes comandos están escritos para Linux/macOS; las rutas de activación pueden variar en Windows. Las dependencias están fijadas en el archivo de lock del repositorio.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install --no-cache-dir -r requirements-lock.txt
-cp configs/example.toml configs/local.toml
 ```
 
-Editar `configs/local.toml`: `paths.input` apunta al dataset descomprimido y
-`paths.output` a un directorio existente, escribible y separado. El dataset debe
-contener index.csv, replays/osr y los directorios inventariados. No se descarga ni
-se redistribuye aquí. Fuente: [o!rdr osu standard replay dump en Kaggle](https://www.kaggle.com/datasets/skihikingkevin/ordr-replay-dump),
-CC0 declarado por el publicador. Ver [adquisición](docs/dataset_acquisition.md).
-
-La configuración centraliza recursos Spark, límites de decodificación, batch,
-semillas, ventanas y reservas de 3 GiB internos/20 GiB externos. Las rutas de negocio
-no están fijadas al equipo. Mantener el dataset inmutable. Un único job intensivo
-adquiere lock. La configuración Hadoop global no debe redirigir los jobs a HDFS;
-el runtime usa filesystem local explícito. Consulte [configuración](configs/README.md).
-
-El almacenamiento externo queda excluido de la entrega por inconsistencias NTFS.
-Su recuperación se pospone. Los artefactos internos finales y las evidencias
-agregadas permiten revisar el trabajo sin utilizarlo.
-
-## Demostración de cierre sin nuevos experimentos
-
-Desde la raíz del clon, consultar `docs/technical_report.md`, las once figuras
-experimentales y el diagrama en `results/figures/`, y los notebooks publicados.
-Para mostrar la tabla guardada sin Spark, descarga ni entrenamiento:
-
-```bash
-python3 -c 'import json; d=json.load(open("results/summary.json")); print(json.dumps(d["models_test"], indent=2))'
-python3 scripts/validate_scaffold.py
-```
-
-Para la revisión interactiva de agregados ya disponibles:
+Para abrir el notebook offline:
 
 ```bash
 .venv/bin/jupyter notebook notebooks/02_results_review.ipynb
 ```
 
-El notebook 02 lee únicamente JSON/PNG incluidos. Los siguientes comandos se
-conservan como documentación de **reproducción futura**; no se ejecutan para el
-cierre y producen salidas nuevas. Nunca apuntar a resultados ya auditados.
+### 3. Configurar el dataset
 
-## Reproducir el pipeline
-
-Desde la raíz del repositorio:
+Descarga y extrae el corpus siguiendo la [guía de adquisición](docs/dataset_acquisition.md). Después crea tu configuración local:
 
 ```bash
-.venv/bin/python scripts/smoke_spark.py --config configs/local.toml
-.venv/bin/python scripts/run_pipeline.py --config configs/local.toml --selection discovery --size 24 --experiment discovery24 --threads 2
-.venv/bin/python scripts/run_pipeline.py --config configs/local.toml --selection first --size 100 --experiment first100 --threads 2
-.venv/bin/python scripts/run_pipeline.py --config configs/local.toml --selection first --size 1000 --experiment silver1000 --threads 2 --silver-only
+cp configs/example.toml configs/local.toml
 ```
 
-Ejecutar secuencialmente. Discovery selecciona las 24 filas documentadas por cobertura
-de mods; `first` usa un prefijo del índice, no una muestra aleatoria. Cada ejecución
-escribe un informe en `$OUTPUT_ROOT/reports/runs` y actualiza
-`$OUTPUT_ROOT/control/latest_run.json`. Los snapshots conservan fuentes/alcance,
-checksums, recursos, tiempos, errores y contadores efectivos.
+Edita `paths.input` para señalar el dataset descomprimido y `paths.output` para señalar un directorio existente, escribible y separado de los originales. Conserva suficiente espacio para salidas Parquet, temporales de Spark y staging. El perfil local no debe publicarse.
 
-Bronze conserva 39 columnas del índice más versión, sin nombres/resúmenes/URL;
-el CSV original de 42 columnas permanece intacto. Silver preserva inicializadores,
-RNG, ordinales, relojes y anomalías. Gold persiste el split antes de ventanas,
-respeta discontinuidades y limita ejemplos por replay. Los modelos ajustan train.
-La reejecución reutiliza commits íntegros, sin publicar staging incompleto.
+[Guía de configuración](configs/README.md)
 
-## Validar y visualizar
+### 4. Ejecutar el pipeline
+
+Comienza con una comprobación del entorno y un experimento pequeño. Ejecuta los comandos secuencialmente desde la raíz del repositorio, usando un directorio de salida nuevo para reproducir experimentos.
+
+```bash
+# Verificar el entorno Spark
+.venv/bin/python scripts/smoke_spark.py --config configs/local.toml
+
+# Piloto con 24 replays seleccionados por cobertura de modificadores
+.venv/bin/python scripts/run_pipeline.py \
+  --config configs/local.toml \
+  --selection discovery --size 24 --experiment discovery24 --threads 2
+
+# Experimento completo con los primeros 100 replays del índice
+.venv/bin/python scripts/run_pipeline.py \
+  --config configs/local.toml \
+  --selection first --size 100 --experiment first100 --threads 2
+```
+
+<details>
+<summary><strong>Procesar Silver con 1,000 replays</strong></summary>
+
+```bash
+.venv/bin/python scripts/run_pipeline.py \
+  --config configs/local.toml \
+  --selection first --size 1000 --experiment silver1000 \
+  --threads 2 --silver-only
+```
+
+Este comando genera Silver, no Gold ni modelos. `first` selecciona un prefijo del índice, no una muestra aleatoria. El motor registra las ejecuciones en `$OUTPUT_ROOT/reports/runs` y mantiene el control de la última ejecución en `$OUTPUT_ROOT/control/latest_run.json`.
+
+</details>
+
+### 5. Validar y visualizar
 
 ```bash
 .venv/bin/python -m unittest discover -s tests/unit -v
 python3 scripts/validate_scaffold.py
-.venv/bin/python scripts/validation/audit_pipeline.py --config configs/local.toml --run "$RUN_REPORT" --output "$AUDIT_REPORT"
 ```
 
-`RUN_REPORT` es el JSON de una ejecución confirmada, no un archivo Parquet.
-La auditoría compara contenido, claves, causalidad/splits, métricas y fuentes con
-lectores independientes. Una validación incompleta o bloqueada no se declara PASS.
-
-El notebook offline ejecutado [02_results_review.ipynb](notebooks/02_results_review.ipynb)
-revisa evidencia agregada sin depender de NTFS. Para regenerar EDA Spark con
-`notebooks/01_data_engine_results.ipynb`, usar el ejecutor reproducible del entorno:
+Para ejecutar la auditoría independiente, sustituye las variables por las rutas del JSON de ejecución confirmada y del nuevo informe de auditoría:
 
 ```bash
-.venv/bin/python scripts/execute_notebook.py --config configs/local.toml --evaluation "$EVALUATION_JSON" --output "$OUTPUT_NOTEBOOK"
+.venv/bin/python scripts/validation/audit_pipeline.py \
+  --config configs/local.toml --run "$RUN_REPORT" --output "$AUDIT_REPORT"
 ```
 
-El ejecutor usa el kernel del entorno, variables de configuración/evaluación y guarda
-un notebook nuevo fuera del dataset. No sobrescribe evidencia existente. También
-puede ejecutarse manualmente definiendo OSU_COACH_CONFIG y OSU_COACH_EVALUATION.
-Alternativa para generar PNG:
+<details>
+<summary><strong>Regenerar el notebook Spark y las figuras</strong></summary>
+
+Define `EVALUATION_JSON` con la ruta del JSON de evaluación existente y `OUTPUT_NOTEBOOK` con una nueva ruta de salida.
 
 ```bash
-.venv/bin/python scripts/ml/create_report.py --config configs/local.toml --evaluation "$EVALUATION_JSON"
+.venv/bin/python scripts/execute_notebook.py \
+  --config configs/local.toml \
+  --evaluation "$EVALUATION_JSON" --output "$OUTPUT_NOTEBOOK"
+
+# Alternativa: generar las figuras desde la evaluación
+.venv/bin/python scripts/ml/create_report.py \
+  --config configs/local.toml --evaluation "$EVALUATION_JSON"
 ```
 
-El notebook lee resultados Spark y genera distribuciones temporales, velocidad,
-desplazamiento, anomalías, trayectoria acotada, modelos, volúmenes y cobertura.
-Los benchmarks se muestran únicamente si existe evidencia medida; no se inventan.
+</details>
 
-## Alcance y estructura
+## Estructura del repositorio
 
-- `src/osu_coach/`: configuración/runtime, contratos, decoder, ingesta, commits,
-  features, baselines y reportes.
-- `scripts/`: ejecución, Discovery y auditoría independiente.
-- `tests/unit/`: fixtures sintéticos y pruebas de referencia.
-- `notebooks/`: análisis reproducible, sin originales ni nombres de jugadores.
-- `docs/`: arquitectura, contratos, informes y evidencia pequeña sanitizada.
-- `configs/example.toml`: perfil portable; el perfil local se excluye de publicación.
+```text
+osu-coach/
+├── .github/workflows/    # Integración continua
+├── configs/             # Configuración de recursos y experimentos
+├── docs/                # Arquitectura, contratos, informes y auditorías
+├── notebooks/           # Análisis Spark y revisión offline
+├── results/             # Métricas agregadas y figuras publicables
+├── scripts/             # Ejecución, validación y análisis
+├── src/osu_coach/       # Implementación del motor de datos
+├── tests/               # Pruebas automatizadas
+├── pyproject.toml
+└── requirements-lock.txt
+```
 
-No incluye web/API, usuarios, redes profundas ni recomendaciones. OSU/beatmaps y
-alineación avanzada son secundarios; NPY no se usa porque sus columnas no fueron
-validadas. Se prioriza correctitud, recorrido completo, reproducción y rúbrica antes
-de optimización o escala. La exposición de diez minutos la graba el autor del proyecto.
+## Calidad y reproducibilidad
 
-## Benchmarks y límites de escala
+| Evidencia registrada | Resultado |
+| --- | --- |
+| Pruebas unitarias | 50 aprobadas |
+| Auditoría del experimento definitivo de 100 replays | 141 comprobaciones aprobadas |
+| Benchmarks Silver | 9 casos completados y auditados |
+| Auditoría de benchmarks | 450 archivos Parquet verificados |
+| Notebook Spark | 5 celdas, 0 errores, 11 figuras |
+| Notebook offline | 8 celdas, 0 errores, 11 figuras |
 
-Nueve casos Silver de 24/100/1,000 replays con 1/2/4 hilos y particiones, una repetición
-por celda. Para 1,000, tiempos169.255/139.971/97.358 s y throughput5.908/7.144/10.271
-replays/s. La selección es primer N; caché probablemente caliente, orden fijo y JIT
-no controlados. El cronómetro excluye startup y comparación final; RSS incluye
-comparación y puede contar páginas compartidas más de una vez. Benchmark/scratch
-internos difieren de producción externa NTFS. No es evidencia de clúster físico
-ni una medición repetida de varianza.
+La auditoría comprueba esquemas, conteos, claves, integridad, reconstrucción causal, particiones y predicciones de referencia. Los resultados públicos son agregados; los artefactos completos de telemetría y modelos permanecen en almacenamiento local.
 
-La extrapolación por cantidad de archivos sugiere 10.3–17.9 h para Silver completo
-y ~111 GiB a 2 hilos, solo orden de magnitud del prefijo observado, no presupuesto ni
-obligación de full. Ver [tabla, método y auditoría](docs/benchmarks/README.md).
-Código y evidencia final publicados en
-[amme140905-afk/osu-coach](https://github.com/amme140905-afk/osu-coach), con CI PASS.
+[Auditoría final](docs/validation/delivery100_audit.json) · [Validación](docs/validation/stage2_validation.md) · [Evidencia de notebooks](results/notebook_execution.json)
 
-Recuperación local de entrega:100 replays,100,000 ejemplos Gold, train/validation/test
-72/13/15 replays,36,363,956 bytes Silver de 100 unidades exactas. El error euclídeo test
-regresión es 14.891854269147; coincide con el histórico dentro de 1e-11.
-[Auditoría final de entrega:141 checks PASS](docs/validation/delivery100_audit.json).
-Esto no resuelve NTFS general:los artefactos finales ya no dependen de ese volumen.
+## Límites del alcance
 
-## Evidencia visual y revisión sin dataset
+- El experimento predictivo cubre 100 de los 381,650 OSR inventariados (~0.0262%). Silver de 1,000 replays es evidencia histórica y sus artefactos externos no se verificaron nuevamente al cierre.
+- El muestreo por prefijo no es representativo del corpus completo. Separar por replay evita mezclar ventanas de una misma partida, pero no garantiza generalización a jugadores o mapas desconocidos.
+- El horizonte corresponde al reloj grabado; los modificadores temporales y geométricos todavía no se normalizan mediante una política validada.
+- La mayoría de las etiquetas Gold son interpoladas, no mediciones exactas en el instante objetivo.
+- No se ha probado escalamiento en un clúster físico ni se dispone de benchmarks repetidos para estimar variabilidad.
 
-[Comparación de modelos](results/figures/models.png) ·
-[Benchmarks medidos](results/figures/benchmarks.png) ·
-[Resumen agregado](results/summary.json). Las figuras no incluyen nombres de jugadores.
+## Roadmap
 
-Para revisar sin descargar el dataset, abrir
-[02_results_review.ipynb](notebooks/02_results_review.ipynb) y ejecutar desde la raíz
-del clon con el entorno fijado. Consume exclusivamente results/summary.json,
-benchmarks agregados y PNG incluidos; no inicia Spark ni entrena. Su ejecución
-verificada produjo 8 celdas, 0 errores y 11 PNG. El notebook 01 ejecutó Spark sobre la
-recuperación local auditada de 100, sin lecturas del volumen externo ni nuevo
-entrenamiento;5 celdas, 0 errores y 11 PNG.
+| Etapa | Objetivo | Estado |
+| --- | --- | --- |
+| **v0.1 — Data Engine** | Ingesta, telemetría, almacenamiento, características y baselines reproducibles. | Implementado |
+| **Beatmap-aware analytics** | Alinear replays con objetos del mapa y estudiar patrones de movimiento. | Propuesto |
+| **Skill modeling** | Representaciones de aim, timing, stamina y otros patrones, con validación apropiada. | Propuesto |
+| **Player profiles** | Seguimiento longitudinal mediante replays personales. | Propuesto |
+| **Training recommendations** | Sugerencias de entrenamiento y mapas a partir de perfiles validados. | Propuesto |
+| **Platform** | API e interfaz de análisis para jugadores. | Propuesto |
+
+Las etapas futuras describen la dirección del proyecto, no funciones disponibles ni fechas de entrega comprometidas.
+
+## Documentación
+
+| Recurso | Contenido |
+| --- | --- |
+| [Informe técnico](docs/technical_report.md) | Metodología, resultados, validación y limitaciones. |
+| [Arquitectura](docs/architecture.md) | Diseño del sistema y responsabilidades de las capas. |
+| [Contratos de datos](docs/data_contracts.md) | Esquemas y semántica de los registros. |
+| [Dataset](docs/dataset_acquisition.md) | Procedencia e instrucciones de adquisición. |
+| [Benchmarks](docs/benchmarks/README.md) | Mediciones, metodología y auditoría. |
+| [Notebook offline](notebooks/02_results_review.ipynb) | Exploración de resultados publicados. |
+| [Notebook Spark](notebooks/01_data_engine_results.ipynb) | Análisis sobre las salidas del motor. |
+| [Referencia de entrega](docs/delivery_reference.md) | Evidencia y recursos de la primera versión. |
+
+---
+
+<div align="center">
+
+**osu! Coach · v0.1**
+
+Proyecto iniciado en la asignatura Big Data de Ingeniería en Inteligencia Artificial, IPN – UPIIT (2026).
+
+*Primero, entender los datos. Después, entender al jugador.*
+
+Proyecto independiente, sin afiliación oficial con osu! ni sus desarrolladores.
+
+</div>
